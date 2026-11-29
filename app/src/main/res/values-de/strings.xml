@@ -126,4 +126,8 @@
     <string name="trim_note">Bittet Android, den Cache anderer Apps durch Speicheranforderung zu leeren. Systemgestützt: Das Ergebnis hängt vom Gerät ab und kann den freien Speicher kurz füllen.</string>
     <string name="vm_trimmed">Cache-Verkleinerung: %1$s freigegeben</string>
     <string name="vm_trim_none">Nichts freizugeben: Android hat die Caches behalten</string>
+    <string name="perm_media_why">Erlaubt LUSTRUM, Ihre Fotos, Videos und Audiodateien aufzulisten, um Duplikate, ähnliche Bilder und große Dateien zu finden. Das Löschen von Medien läuft immer über Androids eigenen Bestätigungsdialog.</string>
+    <string name="perm_all_why">Nötig, um Dokumente, Downloads, übrig gebliebene Ordner und Datenmüll außerhalb der Mediathek zu sehen. Optional: ohne sie arbeitet LUSTRUM nur mit Fotos, Videos und Audio. Nichts wird ohne Ihre Bestätigung gelöscht.</string>
+    <string name="perm_usage_why">Android gibt Cache-Größe und letzte Nutzung jeder App nur über diese Einstellung weiter. Optional: wird auf dem Handy gelesen und nirgendwohin gesendet.</string>
+    <string name="perm_other_why">Außerdem deklariert: die Liste der installierten Apps (um Reste zu finden und den Tab Apps zu zeigen), die Anfrage, eine App zu deinstallieren (immer von Android bestätigt), und Benachrichtigungen (nur für die geplante Bereinigung, wenn Sie sie einschalten).</string>
 </resources>

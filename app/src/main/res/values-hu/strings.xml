@@ -126,4 +126,8 @@
     <string name="trim_note">Az Androidot kéri, hogy tárhely igénylésével szabadítsa fel más alkalmazások gyorsítótárát. Rendszer által segített: az eredmény eszközfüggő, és rövid időre megtöltheti a szabad helyet.</string>
     <string name="vm_trimmed">Gyorsítótár-csökkentés: %1$s felszabadítva</string>
     <string name="vm_trim_none">Nincs mit felszabadítani: az Android megtartotta a gyorsítótárakat</string>
+    <string name="perm_media_why">Lehetővé teszi, hogy a LUSTRUM kilistázza a fényképeket, videókat és hangfájlokat a duplikátumok, hasonló képek és nagy fájlok megtalálásához. A média törlése mindig az Android saját megerősítő ablakán keresztül történik.</string>
+    <string name="perm_all_why">A médiatáron kívüli dokumentumok, letöltések, árván maradt mappák és szemét megtekintéséhez szükséges. Nem kötelező: nélküle a LUSTRUM csak fényképekkel, videókkal és hanggal dolgozik. A jóváhagyásod nélkül semmi nem törlődik.</string>
+    <string name="perm_usage_why">Az Android az egyes alkalmazások gyorsítótár-méretét és utolsó használati dátumát csak ezen a beállításon keresztül adja ki. Nem kötelező: a telefonon olvasódik, és sehová nem kerül elküldésre.</string>
+    <string name="perm_other_why">Továbbá deklarálva: a telepített alkalmazások listája (a maradványok megtalálásához és az Alkalmazások lap megjelenítéséhez), egy alkalmazás eltávolítási kérése (az Android mindig megerősítteti) és az értesítések (csak az ütemezett tisztításhoz, ha bekapcsolod).</string>
 </resources>

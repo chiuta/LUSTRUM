@@ -304,9 +304,13 @@ fun HomeScreen(vm: LustrumVm, a: Actions, openJunk: () -> Unit) {
             Card(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(stringResource(R.string.perm_title), style = MaterialTheme.typography.titleMedium)
-                    PermRow(stringResource(R.string.perm_media), p.media, stringResource(R.string.perm_grant), a.requestMedia)
-                    PermRow(stringResource(R.string.perm_all), p.allFiles, stringResource(R.string.perm_settings), a.openAllFiles)
-                    PermRow(stringResource(R.string.perm_usage), p.usage, stringResource(R.string.perm_settings), a.openUsage)
+                    PermRow(stringResource(R.string.perm_media), p.media, stringResource(R.string.perm_grant), a.requestMedia, stringResource(R.string.perm_media_why))
+                    PermRow(stringResource(R.string.perm_all), p.allFiles, stringResource(R.string.perm_settings), a.openAllFiles, stringResource(R.string.perm_all_why))
+                    PermRow(stringResource(R.string.perm_usage), p.usage, stringResource(R.string.perm_settings), a.openUsage, stringResource(R.string.perm_usage_why))
+                    Text(
+                        stringResource(R.string.perm_other_why),
+                        style = MaterialTheme.typography.bodySmall,
+                    )
                     Text(
                         stringResource(R.string.no_internet),
                         style = MaterialTheme.typography.bodySmall,
@@ -324,11 +328,14 @@ fun HomeScreen(vm: LustrumVm, a: Actions, openJunk: () -> Unit) {
 }
 
 @Composable
-private fun PermRow(label: String, ok: Boolean, action: String, onClick: () -> Unit) {
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(if (ok) "✅" else "⚠️")
-        Text(label, Modifier.weight(1f).padding(start = 8.dp))
-        if (!ok) TextButton(onClick = onClick) { Text(action) }
+private fun PermRow(label: String, ok: Boolean, action: String, onClick: () -> Unit, why: String) {
+    Column(Modifier.fillMaxWidth()) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text(if (ok) "✅" else "⚠️")
+            Text(label, Modifier.weight(1f).padding(start = 8.dp))
+            if (!ok) TextButton(onClick = onClick) { Text(action) }
+        }
+        Text(why, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(start = 32.dp))
     }
 }
 

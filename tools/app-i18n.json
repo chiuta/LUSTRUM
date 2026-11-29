@@ -1258,5 +1258,45 @@
   "pt": "Nada a liberar: o Android manteve os caches",
   "de": "Nichts freizugeben: Android hat die Caches behalten",
   "hu": "Nincs mit felszabadítani: az Android megtartotta a gyorsítótárakat"
+ },
+ "perm_media_why": {
+  "en": "Lets LUSTRUM list your photos, videos and audio to find duplicates, look-alikes and large files. Deleting media always goes through Android's own confirmation dialog.",
+  "ro": "Permite LUSTRUM să listeze pozele, videoclipurile și fișierele audio, ca să găsească dubluri, imagini asemănătoare și fișiere mari. Ștergerea media trece mereu prin dialogul de confirmare al Android.",
+  "fr": "Permet à LUSTRUM de lister vos photos, vidéos et fichiers audio pour trouver doublons, images similaires et gros fichiers. La suppression de médias passe toujours par la boîte de confirmation d'Android.",
+  "it": "Permette a LUSTRUM di elencare foto, video e audio per trovare duplicati, immagini simili e file grandi. L'eliminazione dei media passa sempre dalla finestra di conferma di Android.",
+  "es": "Permite a LUSTRUM listar tus fotos, vídeos y audios para encontrar duplicados, imágenes parecidas y archivos grandes. Borrar multimedia siempre pasa por el cuadro de confirmación de Android.",
+  "pt": "Permite que o LUSTRUM liste suas fotos, vídeos e áudios para encontrar duplicatas, imagens parecidas e arquivos grandes. Apagar mídia sempre passa pela caixa de confirmação do próprio Android.",
+  "de": "Erlaubt LUSTRUM, Ihre Fotos, Videos und Audiodateien aufzulisten, um Duplikate, ähnliche Bilder und große Dateien zu finden. Das Löschen von Medien läuft immer über Androids eigenen Bestätigungsdialog.",
+  "hu": "Lehetővé teszi, hogy a LUSTRUM kilistázza a fényképeket, videókat és hangfájlokat a duplikátumok, hasonló képek és nagy fájlok megtalálásához. A média törlése mindig az Android saját megerősítő ablakán keresztül történik."
+ },
+ "perm_all_why": {
+  "en": "Needed to see documents, downloads, leftover folders and junk outside the media library. Optional: without it LUSTRUM only works on photos, video and audio. Nothing is deleted without your confirmation.",
+  "ro": "Necesar ca să vezi documente, descărcări, foldere rămase și fișiere nefolositoare din afara bibliotecii media. Opțional: fără el, LUSTRUM lucrează doar cu poze, video și audio. Nimic nu se șterge fără confirmarea ta.",
+  "fr": "Nécessaire pour voir les documents, téléchargements, dossiers résiduels et fichiers inutiles hors de la médiathèque. Facultatif : sans lui, LUSTRUM ne traite que photos, vidéos et audio. Rien n'est supprimé sans votre confirmation.",
+  "it": "Serve per vedere documenti, download, cartelle residue e file inutili fuori dalla libreria multimediale. Facoltativo: senza, LUSTRUM lavora solo su foto, video e audio. Nulla viene eliminato senza la tua conferma.",
+  "es": "Necesario para ver documentos, descargas, carpetas sobrantes y archivos basura fuera de la biblioteca multimedia. Opcional: sin él, LUSTRUM solo trabaja con fotos, vídeo y audio. No se borra nada sin tu confirmación.",
+  "pt": "Necessário para ver documentos, downloads, pastas sobrando e arquivos inúteis fora da biblioteca de mídia. Opcional: sem ele, o LUSTRUM só trabalha com fotos, vídeos e áudio. Nada é apagado sem a sua confirmação.",
+  "de": "Nötig, um Dokumente, Downloads, übrig gebliebene Ordner und Datenmüll außerhalb der Mediathek zu sehen. Optional: ohne sie arbeitet LUSTRUM nur mit Fotos, Videos und Audio. Nichts wird ohne Ihre Bestätigung gelöscht.",
+  "hu": "A médiatáron kívüli dokumentumok, letöltések, árván maradt mappák és szemét megtekintéséhez szükséges. Nem kötelező: nélküle a LUSTRUM csak fényképekkel, videókkal és hanggal dolgozik. A jóváhagyásod nélkül semmi nem törlődik."
+ },
+ "perm_usage_why": {
+  "en": "Android only shares each app's cache size and last-used date through this setting. Optional: it is read on the phone and never sent anywhere.",
+  "ro": "Android oferă dimensiunea cache-ului și data ultimei utilizări a fiecărei aplicații doar prin această setare. Opțional: se citește pe telefon și nu este trimis nicăieri.",
+  "fr": "Android ne partage la taille du cache et la date de dernière utilisation de chaque application que via ce réglage. Facultatif : lu sur le téléphone, jamais envoyé nulle part.",
+  "it": "Android condivide la dimensione della cache e la data dell'ultimo utilizzo di ogni app solo tramite questa impostazione. Facoltativo: viene letto sul telefono e non è mai inviato altrove.",
+  "es": "Android solo comparte el tamaño de caché y la fecha del último uso de cada app mediante este ajuste. Opcional: se lee en el teléfono y no se envía a ninguna parte.",
+  "pt": "O Android só compartilha o tamanho do cache e a data do último uso de cada app por meio desta configuração. Opcional: é lido no celular e nunca é enviado a lugar nenhum.",
+  "de": "Android gibt Cache-Größe und letzte Nutzung jeder App nur über diese Einstellung weiter. Optional: wird auf dem Handy gelesen und nirgendwohin gesendet.",
+  "hu": "Az Android az egyes alkalmazások gyorsítótár-méretét és utolsó használati dátumát csak ezen a beállításon keresztül adja ki. Nem kötelező: a telefonon olvasódik, és sehová nem kerül elküldésre."
+ },
+ "perm_other_why": {
+  "en": "Also declared: the list of installed apps (to find leftovers and show the Apps tab), the request to uninstall an app (always confirmed by Android) and notifications (only for scheduled cleaning, if you turn it on).",
+  "ro": "Mai sunt declarate: lista aplicațiilor instalate (ca să găsească resturi și să afișeze fila Aplicații), cererea de dezinstalare a unei aplicații (confirmată mereu de Android) și notificările (doar pentru curățarea programată, dacă o activezi).",
+  "fr": "Également déclarées : la liste des applications installées (pour trouver les restes et afficher l'onglet Applications), la demande de désinstallation d'une application (toujours confirmée par Android) et les notifications (uniquement pour le nettoyage planifié, si vous l'activez).",
+  "it": "Dichiarati anche: l'elenco delle app installate (per trovare i residui e mostrare la scheda App), la richiesta di disinstallare un'app (sempre confermata da Android) e le notifiche (solo per la pulizia programmata, se la attivi).",
+  "es": "También se declaran: la lista de apps instaladas (para encontrar restos y mostrar la pestaña Apps), la solicitud de desinstalar una app (siempre confirmada por Android) y las notificaciones (solo para la limpieza programada, si la activas).",
+  "pt": "Também declaradas: a lista de apps instalados (para achar sobras e mostrar a aba Apps), o pedido para desinstalar um app (sempre confirmado pelo Android) e as notificações (só para a limpeza agendada, se você ativar).",
+  "de": "Außerdem deklariert: die Liste der installierten Apps (um Reste zu finden und den Tab Apps zu zeigen), die Anfrage, eine App zu deinstallieren (immer von Android bestätigt), und Benachrichtigungen (nur für die geplante Bereinigung, wenn Sie sie einschalten).",
+  "hu": "Továbbá deklarálva: a telepített alkalmazások listája (a maradványok megtalálásához és az Alkalmazások lap megjelenítéséhez), egy alkalmazás eltávolítási kérése (az Android mindig megerősítteti) és az értesítések (csak az ütemezett tisztításhoz, ha bekapcsolod)."
  }
 }

@@ -126,4 +126,8 @@
     <string name="trim_note">Cere Android să elibereze datele din cache ale altor aplicații, solicitând spațiu. Asistat de sistem: rezultatul diferă între dispozitive și poate umple scurt spațiul liber.</string>
     <string name="vm_trimmed">Reducere cache: %1$s eliberați</string>
     <string name="vm_trim_none">Nimic de eliberat: Android a păstrat cache-urile</string>
+    <string name="perm_media_why">Permite LUSTRUM să listeze pozele, videoclipurile și fișierele audio, ca să găsească dubluri, imagini asemănătoare și fișiere mari. Ștergerea media trece mereu prin dialogul de confirmare al Android.</string>
+    <string name="perm_all_why">Necesar ca să vezi documente, descărcări, foldere rămase și fișiere nefolositoare din afara bibliotecii media. Opțional: fără el, LUSTRUM lucrează doar cu poze, video și audio. Nimic nu se șterge fără confirmarea ta.</string>
+    <string name="perm_usage_why">Android oferă dimensiunea cache-ului și data ultimei utilizări a fiecărei aplicații doar prin această setare. Opțional: se citește pe telefon și nu este trimis nicăieri.</string>
+    <string name="perm_other_why">Mai sunt declarate: lista aplicațiilor instalate (ca să găsească resturi și să afișeze fila Aplicații), cererea de dezinstalare a unei aplicații (confirmată mereu de Android) și notificările (doar pentru curățarea programată, dacă o activezi).</string>
 </resources>

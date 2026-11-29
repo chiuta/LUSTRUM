@@ -127,4 +127,8 @@
     <string name="trim_note">Asks Android to free cached data of other apps by requesting storage. System-assisted: results vary by device and it may briefly fill the free space.</string>
     <string name="vm_trimmed">Cache trim: %1$s freed</string>
     <string name="vm_trim_none">Nothing to free: Android kept the caches</string>
+    <string name="perm_media_why">Lets LUSTRUM list your photos, videos and audio to find duplicates, look-alikes and large files. Deleting media always goes through Android\'s own confirmation dialog.</string>
+    <string name="perm_all_why">Needed to see documents, downloads, leftover folders and junk outside the media library. Optional: without it LUSTRUM only works on photos, video and audio. Nothing is deleted without your confirmation.</string>
+    <string name="perm_usage_why">Android only shares each app\'s cache size and last-used date through this setting. Optional: it is read on the phone and never sent anywhere.</string>
+    <string name="perm_other_why">Also declared: the list of installed apps (to find leftovers and show the Apps tab), the request to uninstall an app (always confirmed by Android) and notifications (only for scheduled cleaning, if you turn it on).</string>
 </resources>
