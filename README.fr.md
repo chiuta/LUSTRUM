@@ -104,4 +104,4 @@ Bêta. 25 tests unitaires, 11 tests instrumentés sur émulateur Android et un t
 
 ---
 
-Publié sous licence MIT. © 2026 Alexandru-Ionuț Chiuță (Alexio)
+Publié sous licence Apache-2.0. © 2026 Alexandru-Ionuț Chiuță (Alexio)

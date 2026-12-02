@@ -104,4 +104,4 @@ Beta. 25 unit tests, 11 instrumented tests on an Android emulator and a smoke te
 
 ---
 
-Released under the MIT licence. © 2026 Alexandru-Ionuț Chiuță (Alexio)
+Released under the Apache-2.0 licence. © 2026 Alexandru-Ionuț Chiuță (Alexio)

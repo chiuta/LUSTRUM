@@ -104,4 +104,4 @@ Béta. 25 egységteszt, 11 műszerezett teszt Android-emulátoron és a minifik�
 
 ---
 
-MIT licenc alatt kiadva. © 2026 Alexandru-Ionuț Chiuță (Alexio)
+Apache-2.0 licenc alatt kiadva. © 2026 Alexandru-Ionuț Chiuță (Alexio)
