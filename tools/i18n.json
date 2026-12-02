@@ -153,7 +153,7 @@
     "Lets you uninstall an app from the list."
    ]
   ],
-  "lic": "Released under the MIT licence.",
+  "lic": "Released under the Apache-2.0 licence.",
   "share": "Share",
   "a11y": [
    "Accessibility",
@@ -366,7 +366,7 @@
     "Îți permite să dezinstalezi o aplicație din listă."
    ]
   ],
-  "lic": "Publicat sub licența MIT.",
+  "lic": "Publicat sub licența Apache-2.0.",
   "share": "Distribuie",
   "a11y": [
    "Accesibilitate",
@@ -579,7 +579,7 @@
     "Permet de désinstaller une application depuis la liste."
    ]
   ],
-  "lic": "Publié sous licence MIT.",
+  "lic": "Publié sous licence Apache-2.0.",
   "share": "Partager",
   "a11y": [
    "Accessibilité",
@@ -792,7 +792,7 @@
     "Consente di disinstallare un'app dall'elenco."
    ]
   ],
-  "lic": "Rilasciato con licenza MIT.",
+  "lic": "Rilasciato con licenza Apache-2.0.",
   "share": "Condividi",
   "a11y": [
    "Accessibilità",
@@ -1005,7 +1005,7 @@
     "Permite desinstalar una app desde la lista."
    ]
   ],
-  "lic": "Publicado bajo licencia MIT.",
+  "lic": "Publicado bajo licencia Apache-2.0.",
   "share": "Compartir",
   "a11y": [
    "Accesibilidad",
@@ -1431,7 +1431,7 @@
     "Erlaubt das Deinstallieren einer App aus der Liste."
    ]
   ],
-  "lic": "Veröffentlicht unter der MIT-Lizenz.",
+  "lic": "Veröffentlicht unter der Apache-2.0-Lizenz.",
   "share": "Teilen",
   "a11y": [
    "Barrierefreiheit",
@@ -1644,7 +1644,7 @@
     "Lehetővé teszi egy alkalmazás eltávolítását a listából."
    ]
   ],
-  "lic": "MIT licenc alatt kiadva.",
+  "lic": "Apache-2.0 licenc alatt kiadva.",
   "share": "Megosztás",
   "a11y": [
    "Akadálymentesítés",
