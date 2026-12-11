@@ -53,6 +53,7 @@ $UI tap "=Duplicates"; sleep 2
 $UI tap "Find identical files"; $UI wait "Select" 90 || sleep 8; shot dupes-exact
 $UI tap "=Similar images" || true; sleep 1
 $UI tap "Find similar images"; sleep 25; shot dupes-similar
+$UI tap "Photo duel" || true; sleep 3; shot duel; $UI tap "Back" || true; sleep 1
 $UI tap "=Similar videos" || true; sleep 1
 $UI tap "Find similar videos"; sleep 75; shot dupes-video; adb logcat -d -s LUSTRUM:V > build-demo/raw/logcat.txt || true
 rec_stop dupes
@@ -74,6 +75,15 @@ $UI tap "=Home"; sleep 2
 for i in 1 2; do $UI scroll; done
 $UI tap "=Weekly" || true; sleep 2; shot schedule
 rec_stop schedule
+
+# 5b. Atelier
+$UI tap "=Home"; sleep 2
+for i in 1 2 3 4 5 6; do $UI scroll; done
+$UI tap "Open the workshop" || true; sleep 3; shot lab
+$UI scroll; $UI scroll; sleep 1; shot lab-2
+$UI scroll; $UI scroll; $UI scroll; sleep 1; shot lab-3
+adb logcat -d | grep -E "FATAL EXCEPTION|AndroidRuntime: " | tail -30 > build-demo/raw/fatal.txt || true
+echo "=== FATAL ==="; cat build-demo/raw/fatal.txt
 
 # 6. Aplicații
 $UI tap "=Apps"; sleep 6; shot apps
