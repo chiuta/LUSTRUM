@@ -22,6 +22,8 @@ for perm in READ_MEDIA_IMAGES READ_MEDIA_VIDEO READ_MEDIA_AUDIO POST_NOTIFICATIO
 done
 adb shell appops set $PKG GET_USAGE_STATS allow || true
 adb shell settings put global window_animation_scale 1
+adb shell settings put global hide_error_dialogs 1 || true
+adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1 || true
 adb shell cmd uimode night no || true
 
 shot() { adb exec-out screencap -p > "build-demo/raw/$1.png"; }
