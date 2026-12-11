@@ -176,6 +176,6 @@ class DeviceTest {
         val h = Proof.sha256(a)
         assertNotNull(h)
         assertEquals(h, Proof.sha256(b))
-        assertTrue(h!! in Proof.parseManifest(Proof.line(h, "x/copy.bin")))
+        assertTrue(h!! in Proof.parseManifest(Proof.line(h!!, "x/copy.bin")))
     }
 }

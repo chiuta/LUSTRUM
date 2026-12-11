@@ -100,7 +100,7 @@ class LabTest {
         assertEquals(setOf(h1, h2.lowercase()), set)
         assertEquals("abc", Proof.deviceOf("${Proof.DEVICE_TAG}abc"))
         assertNull(Proof.deviceOf("$h1  x"))
-        val f = File.createTempFile("p", ".bin").apply { writeText("abc") }
+        val f = File.createTempFile("proof", ".bin").apply { writeText("abc") }
         assertEquals("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad", Proof.sha256(f))
         f.delete()
     }
