@@ -43,6 +43,7 @@ Screenshot e registrazioni reali di LUSTRUM su un emulatore Android con file di 
 ![Foto simili: si tiene la copia più nitida](media/dupes-similar.png)
 ![Swiper: scorri per tenere o eliminare, nulla viene rimosso senza conferma](media/swiper-marked.png)
 ![Pulizia programmata, eliminazione sicura e riduzione della cache](media/schedule.png)
+![Laboratorio: rituale, ricette, diario, quarantena, prova di copia](media/lab.png)
 
 **Brevi video dimostrativi:** [▶ Scansione del telefono](media/scan.mp4) · [▶ Ricerca dei duplicati](media/dupes.mp4) · [▶ Swiper in azione](media/swiper.mp4) · [▶ Programmare la pulizia automatica](media/schedule.mp4)
 

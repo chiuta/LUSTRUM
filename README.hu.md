@@ -43,6 +43,7 @@ Valódi képernyőképek és felvételek a LUSTRUM-ról egy Android-emulátoron,
 ![Hasonló fotók: a legélesebb másolat marad](media/dupes-similar.png)
 ![Swiper: húzással megtartod vagy törlöd, megerősítés nélkül semmi nem törlődik](media/swiper-marked.png)
 ![Ütemezett tisztítás, biztonságos törlés és gyorsítótár-csökkentés](media/schedule.png)
+![Műhely: rituálé, receptek, napló, karantén, másolatbizonyíték](media/lab.png)
 
 **Rövid bemutatóvideók:** [▶ A telefon vizsgálata](media/scan.mp4) · [▶ Duplikátumok keresése](media/dupes.mp4) · [▶ Swiper működés közben](media/swiper.mp4) · [▶ Automatikus tisztítás ütemezése](media/schedule.mp4)
 

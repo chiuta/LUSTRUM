@@ -222,7 +222,8 @@
    "Identical files, one copy kept per group",
    "Look-alike photos: the sharpest copy is kept",
    "Swiper: swipe to keep or delete, nothing is removed until you confirm",
-   "Scheduled cleaning, safe delete and cache trim"
+   "Scheduled cleaning, safe delete and cache trim",
+   "Workshop: ritual, recipes, journal, quarantine, proof of copy"
   ],
   "demo_vids": [
    "Scanning the phone",
@@ -455,7 +456,8 @@
    "Fișiere identice, o copie păstrată în fiecare grup",
    "Poze asemănătoare: se păstrează cea mai clară copie",
    "Swiper: glisezi ca să păstrezi sau să ștergi, nimic nu dispare până nu confirmi",
-   "Curățare programată, ștergere sigură și reducere cache"
+   "Curățare programată, ștergere sigură și reducere cache",
+   "Atelier: ritual, rețete, jurnal, carantină, dovadă de copie"
   ],
   "demo_vids": [
    "Scanarea telefonului",
@@ -688,7 +690,8 @@
    "Fichiers identiques, une copie conservée par groupe",
    "Photos similaires : la plus nette est conservée",
    "Swiper : glissez pour garder ou supprimer, rien n'est retiré avant confirmation",
-   "Nettoyage programmé, suppression sécurisée et réduction du cache"
+   "Nettoyage programmé, suppression sécurisée et réduction du cache",
+   "Atelier : rituel, recettes, journal, quarantaine, preuve de copie"
   ],
   "demo_vids": [
    "Analyse du téléphone",
@@ -921,7 +924,8 @@
    "File identici, una copia tenuta per gruppo",
    "Foto simili: si tiene la copia più nitida",
    "Swiper: scorri per tenere o eliminare, nulla viene rimosso senza conferma",
-   "Pulizia programmata, eliminazione sicura e riduzione della cache"
+   "Pulizia programmata, eliminazione sicura e riduzione della cache",
+   "Laboratorio: rituale, ricette, diario, quarantena, prova di copia"
   ],
   "demo_vids": [
    "Scansione del telefono",
@@ -1154,7 +1158,8 @@
    "Archivos idénticos, una copia conservada por grupo",
    "Fotos parecidas: se conserva la copia más nítida",
    "Swiper: desliza para conservar o eliminar, nada se quita sin confirmar",
-   "Limpieza programada, eliminación segura y reducción de caché"
+   "Limpieza programada, eliminación segura y reducción de caché",
+   "Taller: ritual, recetas, diario, cuarentena, prueba de copia"
   ],
   "demo_vids": [
    "Escaneo del teléfono",
@@ -1387,7 +1392,8 @@
    "Arquivos idênticos, uma cópia mantida por grupo",
    "Fotos parecidas: a cópia mais nítida é mantida",
    "Swiper: deslize para manter ou excluir, nada é removido sem confirmar",
-   "Limpeza agendada, exclusão segura e redução de cache"
+   "Limpeza agendada, exclusão segura e redução de cache",
+   "Oficina: ritual, receitas, diário, quarentena, prova de cópia"
   ],
   "demo_vids": [
    "Verificando o telefone",
@@ -1620,7 +1626,8 @@
    "Identische Dateien, pro Gruppe bleibt eine Kopie",
    "Ähnliche Fotos: die schärfste Kopie bleibt",
    "Swiper: wischen zum Behalten oder Löschen, nichts wird ohne Bestätigung entfernt",
-   "Geplantes Aufräumen, sicheres Löschen und Cache-Verkleinerung"
+   "Geplantes Aufräumen, sicheres Löschen und Cache-Verkleinerung",
+   "Werkstatt: Ritual, Rezepte, Journal, Quarantäne, Kopiernachweis"
   ],
   "demo_vids": [
    "Telefon scannen",
@@ -1853,7 +1860,8 @@
    "Azonos fájlok, csoportonként egy példány marad",
    "Hasonló fotók: a legélesebb másolat marad",
    "Swiper: húzással megtartod vagy törlöd, megerősítés nélkül semmi nem törlődik",
-   "Ütemezett tisztítás, biztonságos törlés és gyorsítótár-csökkentés"
+   "Ütemezett tisztítás, biztonságos törlés és gyorsítótár-csökkentés",
+   "Műhely: rituálé, receptek, napló, karantén, másolatbizonyíték"
   ],
   "demo_vids": [
    "A telefon vizsgálata",

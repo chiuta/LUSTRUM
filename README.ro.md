@@ -43,6 +43,7 @@ Capturi de ecran și înregistrări reale cu LUSTRUM rulând pe un emulator Andr
 ![Poze asemănătoare: se păstrează cea mai clară copie](media/dupes-similar.png)
 ![Swiper: glisezi ca să păstrezi sau să ștergi, nimic nu dispare până nu confirmi](media/swiper-marked.png)
 ![Curățare programată, ștergere sigură și reducere cache](media/schedule.png)
+![Atelier: ritual, rețete, jurnal, carantină, dovadă de copie](media/lab.png)
 
 **Videoclipuri demonstrative scurte:** [▶ Scanarea telefonului](media/scan.mp4) · [▶ Căutarea duplicatelor](media/dupes.mp4) · [▶ Swiper în acțiune](media/swiper.mp4) · [▶ Programarea curățării automate](media/schedule.mp4)
 
