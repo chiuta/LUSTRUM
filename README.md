@@ -6,7 +6,7 @@
 
 LUSTRUM finds junk, duplicates, look-alike photos and app leftovers — and clears them only with your approval. It has no INTERNET permission, so it physically cannot send anything anywhere.
 
-**Version: 0.9.0 · Last updated: 2026-12-11**
+**Version: 0.9.1 · Last updated: 2026-12-11**
 
 [lustrum.chiuta.ro/](https://lustrum.chiuta.ro/)
 
@@ -94,7 +94,7 @@ Against the best-known cleaners, based on their public descriptions (November 20
 
 ## Get LUSTRUM
 
-Beta — version 0.9.0. Installs directly; no store account needed.
+Beta — version 0.9.1. Installs directly; no store account needed.
 
 1. Download the APK from the latest release.
 2. Allow installation from this source when Android asks.
@@ -106,7 +106,7 @@ JDK 21, Android SDK, Gradle 8.14+: run `gradle assembleRelease` (`gradle testDeb
 
 ## Status
 
-Beta. 36 unit tests, 14 instrumented tests on an Android emulator and a smoke test of the minified release build run in CI; not yet tested on a physical phone. Translations are machine-made and not reviewed by native speakers. Builds from 0.4.0 on share one signing key, so updates install over the old version (from 0.3.0 or earlier, uninstall once).
+Beta. 38 unit tests, 14 instrumented tests on an Android emulator and a smoke test of the minified release build run in CI; not yet tested on a physical phone. Translations are machine-made and not reviewed by native speakers. Builds from 0.4.0 on share one signing key, so updates install over the old version (from 0.3.0 or earlier, uninstall once).
 
 ---
 

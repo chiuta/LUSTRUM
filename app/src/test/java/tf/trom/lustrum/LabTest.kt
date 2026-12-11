@@ -39,6 +39,31 @@ class LabTest {
         } finally { d.deleteRecursively() }
     }
 
+    @Test fun receiptCorruptedLastLineIsNotSilentlyDropped() {
+        val d = tmp()
+        try {
+            for (i in 1..3) Receipt.append(d, "delete", listOf("/s/$i"), 10, i * 1000L)
+            assertTrue(Receipt.verifyFile(d))
+            val f = File(d, Receipt.FILE)
+            val lines = f.readLines()
+            f.writeText(lines.take(2).joinToString("\n") + "\n" + "garbage line\n")
+            assertFalse(Receipt.verifyFile(d))
+        } finally { d.deleteRecursively() }
+    }
+
+    @Test fun receiptSurvivesUnterminatedLineAndNewlinesInAction() {
+        val d = tmp()
+        try {
+            Receipt.append(d, "a\nb\tc", listOf("/s/1"), 1, 1000)
+            File(d, Receipt.FILE).appendText("1\t") // scriere întreruptă
+            Receipt.append(d, "delete", listOf("/s/2"), 2, 2000)
+            val e = Receipt.load(d)
+            assertEquals(2, e.size)
+            assertEquals("a b c", e[0].action)
+            assertTrue(Receipt.verify(e))
+        } finally { d.deleteRecursively() }
+    }
+
     @Test fun journalForecastAndGrowth() {
         val gb = 1024L * 1024 * 1024
         val a = Journal.Snap(0, 20 * gb, 64 * gb, mapOf("DCIM" to 5 * gb, "Download" to 2 * gb))

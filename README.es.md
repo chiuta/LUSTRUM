@@ -6,7 +6,7 @@
 
 LUSTRUM encuentra archivos basura, duplicados, fotos parecidas y restos de aplicaciones, y los elimina solo con tu permiso. No tiene el permiso INTERNET, así que no puede enviar nada a ningún sitio.
 
-**Versión: 0.9.0 · Última actualización: 2026-12-11**
+**Versión: 0.9.1 · Última actualización: 2026-12-11**
 
 [lustrum.chiuta.ro/](https://lustrum.chiuta.ro/)
 
@@ -94,7 +94,7 @@ Frente a los limpiadores más conocidos, según sus descripciones públicas (nov
 
 ## Consigue LUSTRUM
 
-Beta — versión 0.9.0. Se instala directamente, sin cuenta de tienda.
+Beta — versión 0.9.1. Se instala directamente, sin cuenta de tienda.
 
 1. Descarga el APK de la última versión publicada.
 2. Permite la instalación desde esta fuente cuando Android te lo pida.
@@ -106,7 +106,7 @@ JDK 21, SDK de Android, Gradle 8.14+: ejecuta `gradle assembleRelease` (`gradle 
 
 ## Estado
 
-Beta. 36 pruebas unitarias, 14 instrumentadas en un emulador Android y una prueba de humo de la versión release minificada se ejecutan en CI; aún no probado en un teléfono físico. Las traducciones son automáticas y no están revisadas por nativos. Las versiones desde 0.4.0 comparten clave de firma: las actualizaciones se instalan encima (desde 0.3.0 o anteriores, desinstala una vez).
+Beta. 38 pruebas unitarias, 14 instrumentadas en un emulador Android y una prueba de humo de la versión release minificada se ejecutan en CI; aún no probado en un teléfono físico. Las traducciones son automáticas y no están revisadas por nativos. Las versiones desde 0.4.0 comparten clave de firma: las actualizaciones se instalan encima (desde 0.3.0 o anteriores, desinstala una vez).
 
 ---
 

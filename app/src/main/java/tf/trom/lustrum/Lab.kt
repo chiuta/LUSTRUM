@@ -34,9 +34,13 @@ object Receipt {
     fun append(dir: File, action: String, paths: List<String>, bytes: Long, ts: Long = System.currentTimeMillis()): Entry {
         val prev = load(dir).lastOrNull()?.hash ?: GENESIS
         val digest = sha256Text(paths.sorted().joinToString("\n"))
-        val b = body(ts, action.replace('\t', ' '), paths.size, bytes, digest, prev)
-        val e = Entry(ts, action, paths.size, bytes, digest, prev, sha256Text(b))
-        File(dir, FILE).appendText(b + "\t" + e.hash + "\n")
+        val act = action.replace('\t', ' ').replace('\n', ' ').replace('\r', ' ')
+        val b = body(ts, act, paths.size, bytes, digest, prev)
+        val e = Entry(ts, act, paths.size, bytes, digest, prev, sha256Text(b))
+        val f = File(dir, FILE)
+        // un rând rămas neterminat (oprire în mijlocul scrierii) nu trebuie să se lipească de următorul
+        if (f.exists() && f.length() > 0 && !f.readText().endsWith("\n")) f.appendText("\n")
+        f.appendText(b + "\t" + e.hash + "\n")
         return e
     }
 
@@ -48,6 +52,15 @@ object Receipt {
             prev = e.hash
         }
         return true
+    }
+
+    /** Lanțul e valid și nu există rânduri ilizibile (un rând deteriorat nu trece neobservat). */
+    fun verifyFile(dir: File): Boolean {
+        val f = File(dir, FILE)
+        if (!f.exists()) return true
+        val lines = f.readLines().filter { it.isNotBlank() }
+        val entries = load(dir)
+        return entries.size == lines.size && verify(entries)
     }
 
     fun export(dir: File, dest: File): Boolean = try {

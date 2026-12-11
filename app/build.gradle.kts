@@ -12,9 +12,9 @@ android {
         applicationId = "tf.trom.lustrum"
         minSdk = 30
         targetSdk = 35
-        versionCode = 9
+        versionCode = 10
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        versionName = "0.9.0"
+        versionName = "0.9.1"
     }
 
     // Semnare stabilă: actualizările se instalează peste versiunea veche doar dacă cheia rămâne aceeași.

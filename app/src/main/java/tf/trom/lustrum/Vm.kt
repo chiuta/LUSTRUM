@@ -154,6 +154,17 @@ class LustrumVm(private val app: Application) : AndroidViewModel(app) {
         saveSwipe()
     }
 
+    /** După o ștergere, fișierele dispar din sesiunea Swiper, dar poziția și celelalte marcaje se păstrează. */
+    private fun pruneSwipe(gone: Set<String>) {
+        if (swipeQueue.isEmpty()) return
+        val keptBefore = swipeQueue.take(swipeIndex).count { it.path !in gone }
+        val q = swipeQueue.filter { it.path !in gone }
+        swipeMarked = swipeMarked.filter { it.path !in gone }
+        swipeQueue = q
+        swipeIndex = minOf(keptBefore, q.size)
+        if (q.isEmpty() || swipeIndex >= q.size) { resetSwipe(); clearSwipeSession() } else saveSwipe()
+    }
+
     fun resetSwipe() {
         swipeQueue = emptyList(); swipeIndex = 0; swipeMarked = emptyList()
     }
@@ -214,7 +225,7 @@ class LustrumVm(private val app: Application) : AndroidViewModel(app) {
                 journal = Journal.load(app.filesDir)
                 val e = Receipt.load(app.filesDir)
                 receiptCount = e.size
-                receiptOk = Receipt.verify(e)
+                receiptOk = Receipt.verifyFile(app.filesDir)
                 recipes = Recipes.parse(if (recipesFile().exists()) recipesFile().readText() else Recipes.DEFAULT)
                 if (perms.allFiles) {
                     val q = Quarantine.info()
@@ -243,7 +254,10 @@ class LustrumVm(private val app: Application) : AndroidViewModel(app) {
             try {
                 val dest = File(docsDir, "recipes.txt")
                 docsDir.mkdirs()
-                dest.writeText(if (recipesFile().exists()) recipesFile().readText() else Recipes.DEFAULT)
+                val text = if (recipesFile().exists()) recipesFile().readText() else Recipes.DEFAULT
+                // nu se pierd modificările făcute în fișierul exportat: versiunea veche se păstrează ca .bak
+                if (dest.exists() && dest.readText() != text) dest.copyTo(File(docsDir, "recipes.txt.bak"), overwrite = true)
+                dest.writeText(text)
                 message = app.getString(R.string.vm_saved, "Documents/LUSTRUM/recipes.txt")
             } catch (e: Exception) {
                 message = app.getString(R.string.vm_failed, e.message ?: "")
@@ -277,7 +291,7 @@ class LustrumVm(private val app: Application) : AndroidViewModel(app) {
             if (r.isNotEmpty()) MediaScannerConnection.scanFile(app, r.toTypedArray(), null, null)
             message = app.getString(R.string.vm_restored, r.size)
             refreshLab()
-            if (r.isNotEmpty()) { scanning = false; scan() }
+            if (r.isNotEmpty() && !scanning) scan()
         }
     }
 
@@ -589,7 +603,7 @@ class LustrumVm(private val app: Application) : AndroidViewModel(app) {
             if (r.isNotEmpty()) MediaScannerConnection.scanFile(app, r.toTypedArray(), null, null)
             message = app.getString(R.string.vm_restored, r.size)
             refreshTrash()
-            if (r.isNotEmpty()) { scanning = false; scan() }
+            if (r.isNotEmpty() && !scanning) scan()
         }
     }
 
@@ -629,7 +643,7 @@ class LustrumVm(private val app: Application) : AndroidViewModel(app) {
         exactGroups = exactGroups.map { g -> g.filter { it.path !in keys } }.filter { it.size > 1 }
         similarGroups = similarGroups.map { g -> g.filter { it.path !in keys } }.filter { it.size > 1 }
         videoGroups = videoGroups.map { g -> g.filter { it.path !in keys } }.filter { it.size > 1 }
-        if (swipeQueue.isNotEmpty()) { resetSwipe(); clearSwipeSession() }
+        pruneSwipe(keys)
         orphans = orphans.filter { it.path !in keys }
         blurry = blurry.filter { it.path !in keys }
         emptyDirs = emptyDirs.filter { it.path !in keys }

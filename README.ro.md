@@ -6,7 +6,7 @@
 
 LUSTRUM găsește resturi, duplicate, fotografii asemănătoare și rămășițe de aplicații și le șterge doar cu acordul tău. Nu are permisiunea INTERNET, deci nu poate trimite nimic nicăieri.
 
-**Versiune: 0.9.0 · Ultima actualizare: 2026-12-11**
+**Versiune: 0.9.1 · Ultima actualizare: 2026-12-11**
 
 [lustrum.chiuta.ro/](https://lustrum.chiuta.ro/)
 
@@ -94,7 +94,7 @@ Față de cele mai cunoscute curățătoare, pe baza descrierilor lor publice (n
 
 ## Obține LUSTRUM
 
-Beta — versiunea 0.9.0. Se instalează direct; nu ai nevoie de cont de magazin.
+Beta — versiunea 0.9.1. Se instalează direct; nu ai nevoie de cont de magazin.
 
 1. Descarcă APK-ul din ultima versiune publicată.
 2. Permite instalarea din această sursă când Android te întreabă.
@@ -106,7 +106,7 @@ JDK 21, Android SDK, Gradle 8.14+: rulează `gradle assembleRelease` (`gradle te
 
 ## Stare
 
-Beta. 36 de teste unitare, 14 teste instrumentate pe un emulator Android și un test de fum al versiunii release minificate rulează în CI; încă netestat pe un telefon fizic. Traducerile sunt automate și nerevizuite de vorbitori nativi. Versiunile de la 0.4.0 încoace au aceeași cheie de semnare, deci actualizările se instalează peste cea veche (de la 0.3.0 sau mai vechi, dezinstalează o dată).
+Beta. 38 de teste unitare, 14 teste instrumentate pe un emulator Android și un test de fum al versiunii release minificate rulează în CI; încă netestat pe un telefon fizic. Traducerile sunt automate și nerevizuite de vorbitori nativi. Versiunile de la 0.4.0 încoace au aceeași cheie de semnare, deci actualizările se instalează peste cea veche (de la 0.3.0 sau mai vechi, dezinstalează o dată).
 
 ---
 

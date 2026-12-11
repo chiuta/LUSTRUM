@@ -6,7 +6,7 @@
 
 A LUSTRUM megtalálja a felesleges fájlokat, duplikátumokat, hasonló fotókat és az alkalmazások maradványait, és csak a jóváhagyásoddal törli őket. Nincs INTERNET-engedélye, így fizikailag sem tud semmit sehová küldeni.
 
-**Verzió: 0.9.0 · Utolsó frissítés: 2026-12-11**
+**Verzió: 0.9.1 · Utolsó frissítés: 2026-12-11**
 
 [lustrum.chiuta.ro/](https://lustrum.chiuta.ro/)
 
@@ -94,7 +94,7 @@ A legismertebb tisztítókkal szemben, nyilvános leírásaik alapján (2026. no
 
 ## Szerezd meg a LUSTRUM-ot
 
-Béta — 0.9.0 verzió. Közvetlenül telepíthető, áruházi fiók nélkül.
+Béta — 0.9.1 verzió. Közvetlenül telepíthető, áruházi fiók nélkül.
 
 1. Töltsd le az APK-t a legújabb kiadásból.
 2. Engedélyezd a telepítést erről a forrásról, amikor az Android rákérdez.
@@ -106,7 +106,7 @@ JDK 21, Android SDK, Gradle 8.14+: futtasd a `gradle assembleRelease` parancsot 
 
 ## Állapot
 
-Béta. 36 egységteszt, 14 műszerezett teszt Android-emulátoron és a minifikált release build füsttesztje fut a CI-ben; fizikai telefonon még nem tesztelve. A fordítások gépiek, anyanyelvi beszélők nem ellenőrizték. A 0.4.0-tól kezdve a buildek közös aláírókulcsot használnak, így a frissítés a régire települ (0.3.0 vagy korábbi esetén egyszer távolítsd el).
+Béta. 38 egységteszt, 14 műszerezett teszt Android-emulátoron és a minifikált release build füsttesztje fut a CI-ben; fizikai telefonon még nem tesztelve. A fordítások gépiek, anyanyelvi beszélők nem ellenőrizték. A 0.4.0-tól kezdve a buildek közös aláírókulcsot használnak, így a frissítés a régire települ (0.3.0 vagy korábbi esetén egyszer távolítsd el).
 
 ---
 
