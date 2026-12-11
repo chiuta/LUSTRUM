@@ -84,6 +84,10 @@ fun LustrumTheme(content: @Composable () -> Unit) {
 @Composable
 fun LustrumApp(vm: LustrumVm, a: Actions) {
     var tab by rememberSaveable { mutableStateOf(0) }
+    var lab by rememberSaveable { mutableStateOf(false) }
+    androidx.activity.compose.BackHandler(enabled = lab) {
+        if (vm.labList != null) vm.labList = null else lab = false
+    }
     val snack = remember { SnackbarHostState() }
 
     LaunchedEffect(vm.message) {
@@ -109,8 +113,8 @@ fun LustrumApp(vm: LustrumVm, a: Actions) {
             NavigationBar {
                 tabs.forEachIndexed { i, (label, emoji) ->
                     NavigationBarItem(
-                        selected = tab == i,
-                        onClick = { if (tab != i) vm.clearSelection(); tab = i },
+                        selected = tab == i && !lab,
+                        onClick = { if (tab != i || lab) vm.clearSelection(); lab = false; tab = i },
                         icon = { Text(emoji) },
                         label = { Text(stringResource(label)) },
                     )
@@ -119,8 +123,9 @@ fun LustrumApp(vm: LustrumVm, a: Actions) {
         },
     ) { pad ->
         Box(Modifier.padding(pad).statusBarsPadding().fillMaxSize()) {
-            when (tab) {
-                0 -> HomeScreen(vm, a) { vm.clearSelection(); vm.filter = Filter.RESTURI; tab = 1 }
+            if (lab) LabScreen(vm, a, close = { vm.clearSelection(); lab = false }, openSwipe = { lab = false; tab = 3 })
+            else when (tab) {
+                0 -> HomeScreen(vm, a, openLab = { vm.clearSelection(); lab = true }) { vm.clearSelection(); vm.filter = Filter.RESTURI; tab = 1 }
                 1 -> FilesScreen(vm, a)
                 2 -> DupScreen(vm, a)
                 3 -> SwipeScreen(vm, a)
@@ -133,7 +138,7 @@ fun LustrumApp(vm: LustrumVm, a: Actions) {
 // ───────────────────────── Acasă ─────────────────────────
 
 @Composable
-fun HomeScreen(vm: LustrumVm, a: Actions, openJunk: () -> Unit) {
+fun HomeScreen(vm: LustrumVm, a: Actions, openLab: () -> Unit, openJunk: () -> Unit) {
     val p = vm.perms
     val junk = remember(vm.items) { vm.items.filter(Scanner::isJunk) }
     val byCat = remember(vm.items) { vm.items.groupBy { it.category }.mapValues { e -> e.value.sumOf { it.size } } }
@@ -315,6 +320,15 @@ fun HomeScreen(vm: LustrumVm, a: Actions, openJunk: () -> Unit) {
             }
         }
         item {
+            Card(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("🧪 " + stringResource(R.string.lab_title), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.lab_intro), style = MaterialTheme.typography.bodySmall)
+                    Button(onClick = openLab, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.lab_open)) }
+                }
+            }
+        }
+        item {
             OutlinedButton(onClick = vm::clearOwnCache, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.clear_own_cache))
             }
@@ -335,7 +349,7 @@ private fun PermRow(label: String, ok: Boolean, action: String, onClick: () -> U
 // ───────────────────────── componente comune ─────────────────────────
 
 @Composable
-private fun ItemRow(item: Item, checked: Boolean, onToggle: () -> Unit) {
+internal fun ItemRow(item: Item, checked: Boolean, onToggle: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().clickable { onToggle() }.padding(horizontal = 8.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -385,7 +399,7 @@ private fun ItemThumb(item: Item) {
 }
 
 @Composable
-private fun DeleteBar(chosen: List<Item>, enabled: Boolean = true, onClick: () -> Unit) {
+internal fun DeleteBar(chosen: List<Item>, enabled: Boolean = true, onClick: () -> Unit) {
     Surface(tonalElevation = 3.dp, modifier = Modifier.fillMaxWidth()) {
         Button(
             onClick = onClick,
@@ -504,6 +518,11 @@ fun FilesScreen(vm: LustrumVm, a: Actions) {
 
 @Composable
 fun DupScreen(vm: LustrumVm, a: Actions) {
+    var duel by remember { mutableStateOf(false) }
+    if (duel && vm.dupMode == 1 && vm.similarGroups.isNotEmpty()) {
+        DuelScreen(vm) { duel = false }
+        return
+    }
     val groups = vm.groups
     val sel = vm.selected
     var confirm by remember { mutableStateOf<List<Item>?>(null) }
@@ -541,6 +560,11 @@ fun DupScreen(vm: LustrumVm, a: Actions) {
                 if (groups.isNotEmpty()) {
                     OutlinedButton(onClick = vm::autoSelect, modifier = Modifier.fillMaxWidth()) {
                         Text(stringResource(R.string.d_autoselect))
+                    }
+                }
+                if (groups.isNotEmpty() && vm.dupMode == 1) {
+                    OutlinedButton(onClick = { vm.clearSelection(); duel = true }, modifier = Modifier.fillMaxWidth()) {
+                        Text("⚔️ " + stringResource(R.string.duel_btn))
                     }
                 }
             }

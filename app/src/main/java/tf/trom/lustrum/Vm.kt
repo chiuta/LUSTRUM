@@ -90,17 +90,60 @@ class LustrumVm(private val app: Application) : AndroidViewModel(app) {
         prefs.edit().putBoolean("auto_clean", on).apply()
     }
 
-    fun startSwipe() {
-        swipeQueue = items.filter { it.category == Category.IMAGINI || it.category == Category.VIDEO }
-            .sortedBy { it.modified }.take(500)
+    private fun swipeSource(kind: Int): List<Item> =
+        if (kind == 1) Ritual.pick(items)
+        else items.filter { it.category == Category.IMAGINI || it.category == Category.VIDEO }.sortedBy { it.modified }.take(500)
+
+    /** Sesiunea Swiper se păstrează între porniri: poziția curentă și ce a fost marcat. */
+    private fun saveSwipe() {
+        prefs.edit()
+            .putInt("sw_kind", swipeKind)
+            .putString("sw_cur", swipeQueue.getOrNull(swipeIndex)?.path ?: "")
+            .putStringSet("sw_marked", swipeMarked.map { it.path }.toSet())
+            .apply()
+        savedSwipe = swipeMarked.size
+    }
+
+    private fun clearSwipeSession() {
+        prefs.edit().remove("sw_kind").remove("sw_cur").remove("sw_marked").apply()
+        savedSwipe = -1
+    }
+
+    fun startSwipe() = beginSwipe(0)
+
+    fun startRitual() = beginSwipe(1)
+
+    private fun beginSwipe(kind: Int) {
+        swipeKind = kind
+        swipeQueue = swipeSource(kind)
         swipeIndex = 0
         swipeMarked = emptyList()
+        if (swipeQueue.isNotEmpty()) saveSwipe()
+    }
+
+    fun resumeSwipe() {
+        swipeKind = prefs.getInt("sw_kind", 0)
+        val q = swipeSource(swipeKind)
+        val cur = prefs.getString("sw_cur", "") ?: ""
+        val marked = prefs.getStringSet("sw_marked", emptySet()) ?: emptySet()
+        swipeQueue = q
+        swipeMarked = q.filter { it.path in marked }
+        val i = q.indexOfFirst { it.path == cur }
+        swipeIndex = if (i >= 0) i else if (cur.isEmpty()) q.size else 0
     }
 
     fun swipe(delete: Boolean) {
         val cur = swipeQueue.getOrNull(swipeIndex) ?: return
         if (delete) swipeMarked = swipeMarked + cur
         swipeIndex += 1
+        saveSwipe()
+    }
+
+    /** „Sari peste”: nicio decizie pentru fișierul curent. */
+    fun swipeSkip() {
+        if (swipeQueue.getOrNull(swipeIndex) == null) return
+        swipeIndex += 1
+        saveSwipe()
     }
 
     fun swipeUndo() {
@@ -108,6 +151,7 @@ class LustrumVm(private val app: Application) : AndroidViewModel(app) {
         swipeIndex -= 1
         val cur = swipeQueue[swipeIndex]
         swipeMarked = swipeMarked.filter { it.path != cur.path }
+        saveSwipe()
     }
 
     fun resetSwipe() {
@@ -139,6 +183,231 @@ class LustrumVm(private val app: Application) : AndroidViewModel(app) {
 
     /** Ștergerea cerută printr-un dialog de sistem așteaptă aici (supraviețuiește rotirii ecranului). */
     var pendingDelete: List<Item> = emptyList()
+
+    // ───────── Atelier ─────────
+    private val docsDir: File get() = File(Environment.getExternalStorageDirectory(), "Documents/LUSTRUM")
+    var useQuarantine by mutableStateOf(prefs.getBoolean("quarantine", false))
+    var quarFiles by mutableStateOf(0)
+    var quarBytes by mutableStateOf(0L)
+    var journal by mutableStateOf<List<Journal.Snap>>(emptyList())
+    var receiptCount by mutableStateOf(0)
+    var receiptOk by mutableStateOf(true)
+    var recipes by mutableStateOf<List<Recipes.Recipe>>(emptyList())
+    var labList by mutableStateOf<List<Item>?>(null)
+    var labTitle by mutableStateOf("")
+    var labBusy by mutableStateOf(false)
+    var labProgress by mutableStateOf("")
+    var savedSwipe by mutableStateOf(prefs.getStringSet("sw_marked", null)?.size ?: -1)
+    private var swipeKind = 0
+    private val hashCache = HashMap<String, String>()
+
+    private val deviceId: String
+        get() = prefs.getString("device_id", null) ?: java.util.UUID.randomUUID().toString().also {
+            prefs.edit().putString("device_id", it).apply()
+        }
+
+    private fun recipesFile() = File(app.filesDir, "recipes.txt")
+
+    fun refreshLab() {
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                journal = Journal.load(app.filesDir)
+                val e = Receipt.load(app.filesDir)
+                receiptCount = e.size
+                receiptOk = Receipt.verify(e)
+                recipes = Recipes.parse(if (recipesFile().exists()) recipesFile().readText() else Recipes.DEFAULT)
+                if (perms.allFiles) {
+                    val q = Quarantine.info()
+                    quarFiles = q.files
+                    quarBytes = q.bytes
+                }
+            } catch (e: Exception) {
+                message = app.getString(R.string.vm_failed, e.message ?: "")
+            }
+        }
+    }
+
+    fun openLabList(title: String, list: List<Item>) {
+        selected = emptySet()
+        labTitle = title
+        labList = list
+    }
+
+    fun recipeItems(r: Recipes.Recipe): List<Item> {
+        val now = System.currentTimeMillis()
+        return items.filter { Recipes.matches(r, it, now) }.sortedByDescending { it.size }
+    }
+
+    fun exportRecipes() {
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                val dest = File(docsDir, "recipes.txt")
+                docsDir.mkdirs()
+                dest.writeText(if (recipesFile().exists()) recipesFile().readText() else Recipes.DEFAULT)
+                message = app.getString(R.string.vm_saved, "Documents/LUSTRUM/recipes.txt")
+            } catch (e: Exception) {
+                message = app.getString(R.string.vm_failed, e.message ?: "")
+            }
+        }
+    }
+
+    fun importRecipes() {
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                val text = File(docsDir, "recipes.txt").readText()
+                val parsed = Recipes.parse(text)
+                if (parsed.isEmpty()) throw IllegalStateException("0")
+                recipesFile().writeText(text)
+                recipes = parsed
+                message = app.getString(R.string.vm_imported, parsed.size)
+            } catch (e: Exception) {
+                message = app.getString(R.string.vm_failed, "Documents/LUSTRUM/recipes.txt")
+            }
+        }
+    }
+
+    fun updateQuarantine(on: Boolean) {
+        useQuarantine = on
+        prefs.edit().putBoolean("quarantine", on).apply()
+    }
+
+    fun restoreQuarantine() {
+        viewModelScope.launch(Dispatchers.IO) {
+            val r = Quarantine.restoreAll()
+            if (r.isNotEmpty()) MediaScannerConnection.scanFile(app, r.toTypedArray(), null, null)
+            message = app.getString(R.string.vm_restored, r.size)
+            refreshLab()
+            if (r.isNotEmpty()) { scanning = false; scan() }
+        }
+    }
+
+    fun exportReceipt() {
+        viewModelScope.launch(Dispatchers.IO) {
+            val ok = Receipt.export(app.filesDir, File(docsDir, "receipt.txt"))
+            message = if (ok) app.getString(R.string.vm_saved, "Documents/LUSTRUM/receipt.txt")
+            else app.getString(R.string.vm_failed, "receipt.txt")
+        }
+    }
+
+    fun ritualCount(): Int = Ritual.pick(items).size
+
+    /** Poze care arată a hârtie (bonuri, bilete, notițe), mai vechi de 90 de zile. */
+    fun findUtility(title: String) {
+        if (labBusy) return
+        labBusy = true
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                val cut = System.currentTimeMillis() - Utility.MIN_AGE_MS
+                val imgs = items.filter { it.category == Category.IMAGINI && it.modified in 1 until cut && it.size >= 30_000 && !Scanner.isScreenshot(it) }
+                val out = ArrayList<Item>()
+                for ((i, it) in imgs.withIndex()) {
+                    if (i % 20 == 0) labProgress = app.getString(R.string.vm_analyzing_n, i, imgs.size)
+                    if (UtilityScan.analyze(app, it) == true) out.add(it)
+                }
+                openLabList(title, out)
+            } catch (e: Exception) {
+                message = app.getString(R.string.vm_failed, e.message ?: "")
+            } finally {
+                labBusy = false
+                labProgress = ""
+            }
+        }
+    }
+
+    private fun proofCandidates(): List<Item> =
+        items.filter { !it.dir && it.size > 0 && !it.path.startsWith(docsDir.path + "/") && !it.name.endsWith(".sha256") }
+
+    private fun hashItem(it: Item): String? {
+        val key = it.path + "|" + it.size + "|" + it.modified
+        hashCache[key]?.let { h -> return h }
+        val h = Proof.sha256(File(it.path)) ?: return null
+        hashCache[key] = h
+        return h
+    }
+
+    /** Scrie amprenta acestui telefon (format sha256sum) în Documents/LUSTRUM. */
+    fun exportFingerprint() {
+        if (labBusy) return
+        labBusy = true
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                val root = Environment.getExternalStorageDirectory().path + "/"
+                val c = proofCandidates()
+                val sb = StringBuilder(Proof.DEVICE_TAG + deviceId + "\n")
+                for ((i, it) in c.withIndex()) {
+                    if (i % 10 == 0) labProgress = app.getString(R.string.vm_analyzing_n, i, c.size)
+                    val h = hashItem(it) ?: continue
+                    sb.append(Proof.line(h, it.path.removePrefix(root))).append('\n')
+                }
+                docsDir.mkdirs()
+                val name = "fingerprint-" + java.text.SimpleDateFormat("yyyyMMdd-HHmm", java.util.Locale.US).format(java.util.Date()) + ".sha256"
+                File(docsDir, name).writeText(sb.toString())
+                message = app.getString(R.string.vm_saved, "Documents/LUSTRUM/$name")
+            } catch (e: Exception) {
+                message = app.getString(R.string.vm_failed, e.message ?: "")
+            } finally {
+                labBusy = false
+                labProgress = ""
+            }
+        }
+    }
+
+    /** Liste .sha256 găsite la scanare (nu cele exportate de acest telefon) și alte volume (card SD, USB). */
+    fun proofSources(): List<File> {
+        if (!perms.allFiles) return emptyList()
+        val me = deviceId
+        val lists = items.filter { it.name.endsWith(".sha256") }.map { File(it.path) }.filter { f ->
+            try { Proof.deviceOf(f.useLines { it.firstOrNull() }) != me } catch (e: Exception) { false }
+        }
+        val primary = Environment.getExternalStorageDirectory().path
+        val vols = app.getExternalFilesDirs(null).filterNotNull().mapNotNull { d ->
+            val i = d.path.indexOf("/Android/data/")
+            if (i <= 0) null else File(d.path.substring(0, i))
+        }.filter { it.path != primary && it.isDirectory }
+        return lists + vols
+    }
+
+    /** Fișierele de pe telefon care există dovedit (același SHA-256) în listă sau pe celălalt volum. */
+    fun prove(src: File, title: String) {
+        if (labBusy) return
+        labBusy = true
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                val c = proofCandidates()
+                val proven = ArrayList<Item>()
+                if (src.isFile) {
+                    val set = Proof.parseManifest(src.readText())
+                    for ((i, it) in c.withIndex()) {
+                        if (i % 10 == 0) labProgress = app.getString(R.string.vm_analyzing_n, i, c.size)
+                        val h = hashItem(it)
+                        if (h != null && h in set) proven.add(it)
+                    }
+                } else {
+                    val bySize = HashMap<Long, MutableList<File>>()
+                    src.walkTopDown().maxDepth(12).onEnter { it.name != "Android" }.filter { it.isFile }
+                        .forEach { bySize.getOrPut(it.length()) { ArrayList() }.add(it) }
+                    val remote = HashMap<String, String>()
+                    for ((i, it) in c.withIndex()) {
+                        if (i % 10 == 0) labProgress = app.getString(R.string.vm_analyzing_n, i, c.size)
+                        val peers = bySize[it.size] ?: continue
+                        val h = hashItem(it) ?: continue
+                        val hit = peers.any { p ->
+                            val rh = remote[p.path] ?: (Proof.sha256(p) ?: "").also { x -> remote[p.path] = x }
+                            rh == h
+                        }
+                        if (hit) proven.add(it)
+                    }
+                }
+                openLabList(title, proven.sortedByDescending { it.size })
+                message = app.getString(R.string.pf_result, proven.size)
+            } catch (e: Exception) {
+                message = app.getString(R.string.vm_failed, e.message ?: "")
+            } finally {
+                labBusy = false
+                labProgress = ""
+            }
+        }
+    }
 
     init {
         updateStorage()
@@ -185,7 +454,7 @@ class LustrumVm(private val app: Application) : AndroidViewModel(app) {
         progress = app.getString(R.string.vm_scanning)
         viewModelScope.launch(Dispatchers.IO) {
             try {
-                if (perms.allFiles) Trash.purgeOld()
+                if (perms.allFiles) { Quarantine.release(); Trash.purgeOld() }
                 val found = if (perms.allFiles) {
                     Scanner.scanFs { n -> progress = app.getString(R.string.vm_scanning_n, n) }
                 } else {
@@ -200,6 +469,15 @@ class LustrumVm(private val app: Application) : AndroidViewModel(app) {
                     orphans = emptyList(); emptyDirs = emptyList()
                 }
                 resetSwipe()
+                labList = null
+                try {
+                    val fs = StatFs(Environment.getExternalStorageDirectory().path)
+                    journal = Journal.record(
+                        app.filesDir,
+                        Journal.Snap(System.currentTimeMillis(), fs.availableBytes, fs.blockCountLong * fs.blockSizeLong,
+                            Journal.summarize(found, Environment.getExternalStorageDirectory().path)),
+                    )
+                } catch (e: Exception) { }
                 scanned = true
                 scannedWithAll = perms.allFiles
                 selected = emptySet()
@@ -318,6 +596,7 @@ class LustrumVm(private val app: Application) : AndroidViewModel(app) {
     fun emptyTrash() {
         viewModelScope.launch(Dispatchers.IO) {
             val freed = Trash.empty()
+            try { Receipt.append(app.filesDir, "empty-trash", emptyList(), freed) } catch (e: Exception) { }
             addFreed(freed)
             updateStorage()
             message = app.getString(R.string.vm_trash_emptied, fmtSize(freed))
@@ -340,20 +619,27 @@ class LustrumVm(private val app: Application) : AndroidViewModel(app) {
     }
 
     /** Apelat după ce fișierele au fost șterse (de sistem sau direct). */
-    fun removed(done: Collection<Item>, trashed: Boolean = false) {
+    fun removed(done: Collection<Item>, trashed: Boolean = false, quarantined: Boolean = false) {
         val keys = done.map { it.path }.toSet()
+        labList = labList?.filter { it.path !in keys }
+        if (done.isNotEmpty()) try {
+            Receipt.append(app.filesDir, if (quarantined) "quarantine" else if (trashed) "trash" else "delete", keys.toList(), done.sumOf { it.size })
+        } catch (e: Exception) { }
         items = items.filter { it.path !in keys }
         exactGroups = exactGroups.map { g -> g.filter { it.path !in keys } }.filter { it.size > 1 }
         similarGroups = similarGroups.map { g -> g.filter { it.path !in keys } }.filter { it.size > 1 }
         videoGroups = videoGroups.map { g -> g.filter { it.path !in keys } }.filter { it.size > 1 }
-        if (swipeQueue.isNotEmpty()) resetSwipe()
+        if (swipeQueue.isNotEmpty()) { resetSwipe(); clearSwipeSession() }
         orphans = orphans.filter { it.path !in keys }
         blurry = blurry.filter { it.path !in keys }
         emptyDirs = emptyDirs.filter { it.path !in keys }
         selected = selected - keys
         updateStorage()
         val bytes = done.sumOf { it.size }
-        if (trashed) {
+        if (quarantined) {
+            message = app.getString(R.string.vm_quarantined, done.size, fmtSize(bytes))
+            refreshLab()
+        } else if (trashed) {
             message = app.getString(R.string.vm_trashed, done.size, fmtSize(bytes))
             refreshTrash()
         } else {
@@ -367,13 +653,13 @@ class LustrumVm(private val app: Application) : AndroidViewModel(app) {
         viewModelScope.launch(Dispatchers.IO) {
             val root = Environment.getExternalStorageDirectory().canonicalFile
             val safe = list.filter { safeToDelete(it, root) }
-            val ok = if (useTrash) Trash.move(safe)
+            val ok = if (useQuarantine) Quarantine.move(safe) else if (useTrash) Trash.move(safe)
             else safe.filter { if (it.dir) File(it.path).deleteRecursively() else File(it.path).delete() }
             val files = ok.filter { !it.dir }
             if (files.isNotEmpty()) {
                 MediaScannerConnection.scanFile(app, files.map { it.path }.toTypedArray(), null, null)
             }
-            removed(ok, useTrash)
+            removed(ok, useTrash || useQuarantine, useQuarantine)
             if (ok.size < list.size) message = app.getString(R.string.vm_cant_delete, list.size - ok.size)
         }
     }

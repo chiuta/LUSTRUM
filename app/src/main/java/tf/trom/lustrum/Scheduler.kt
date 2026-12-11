@@ -47,7 +47,11 @@ object Scheduler {
         if (!autoClean || junk.isEmpty()) return Report(junk.size, bytes, false)
         val root = Environment.getExternalStorageDirectory().canonicalFile
         val safe = junk.filter { Safety.ok(it, root) }
+        Quarantine.release()
         val done = Trash.move(safe)
+        if (done.isNotEmpty()) try {
+            Receipt.append(ctx.filesDir, "auto-trash", done.map { it.path }, done.sumOf { it.size })
+        } catch (e: Exception) { }
         return Report(done.size, done.sumOf { it.size }, true)
     }
 

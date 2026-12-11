@@ -6,7 +6,7 @@
 
 LUSTRUM finds junk, duplicates, look-alike photos and app leftovers — and clears them only with your approval. It has no INTERNET permission, so it physically cannot send anything anywhere.
 
-**Version: 0.8.0 · Last updated: 2026-11-26**
+**Version: 0.9.0 · Last updated: 2026-12-11**
 
 [lustrum.chiuta.ro/](https://lustrum.chiuta.ro/)
 
@@ -27,6 +27,11 @@ LUSTRUM finds junk, duplicates, look-alike photos and app leftovers — and clea
 - **Scheduled cleaning** — Weekly or monthly, in the background, on a good battery: a notification, or automatic clean-up of obvious junk older than 24 hours only. Cleaned files always go to the 30-day LUSTRUM trash first.
 - **Best photo & similar videos** — In each look-alike group the sharpest copy is suggested first. Similar videos are matched by a middle frame and near-identical length.
 - **System-assisted cache trim** — Asks Android to free other apps' cached data by requesting storage. Results vary by device; there is no root-level magic. On rooted phones it also uses root to clear all caches.
+- **Proof of copy** — Delete only what provably exists elsewhere: compare SHA-256 with an SD card, a USB drive or a sha256sum list from your backup. A fingerprint file also lets two devices compare without any network.
+- **Photo duel** — Look-alike photos face each other two at a time; you tap the one to keep until a single winner is left in each group.
+- **Storage journal** — Every scan leaves a small local summary: which folders grew since last time and roughly when the storage will be full.
+- **Trial quarantine & cleaning receipt** — Deleted files can hide for 7 days before they even reach the trash. A hash-chained local log records everything LUSTRUM removed.
+- **Recipes, ritual, hand-over** — Cleaning rules as shareable plain text, a guided pass through photos five or more years old, paper-like utility photos, and a checklist before selling the phone.
 
 ## See it in action
 
@@ -88,7 +93,7 @@ Against the best-known cleaners, based on their public descriptions (November 20
 
 ## Get LUSTRUM
 
-Beta — version 0.8.0. Installs directly; no store account needed.
+Beta — version 0.9.0. Installs directly; no store account needed.
 
 1. Download the APK from the latest release.
 2. Allow installation from this source when Android asks.
@@ -100,7 +105,7 @@ JDK 21, Android SDK, Gradle 8.14+: run `gradle assembleRelease` (`gradle testDeb
 
 ## Status
 
-Beta. 25 unit tests, 11 instrumented tests on an Android emulator and a smoke test of the minified release build run in CI; not yet tested on a physical phone. Translations are machine-made and not reviewed by native speakers. Builds from 0.4.0 on share one signing key, so updates install over the old version (from 0.3.0 or earlier, uninstall once).
+Beta. 36 unit tests, 14 instrumented tests on an Android emulator and a smoke test of the minified release build run in CI; not yet tested on a physical phone. Translations are machine-made and not reviewed by native speakers. Builds from 0.4.0 on share one signing key, so updates install over the old version (from 0.3.0 or earlier, uninstall once).
 
 ---
 

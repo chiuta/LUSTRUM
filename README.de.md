@@ -6,7 +6,7 @@
 
 LUSTRUM findet Datenmüll, Duplikate, ähnliche Fotos und App-Reste und löscht sie nur mit Ihrer Zustimmung. Es hat keine INTERNET-Berechtigung und kann daher nichts irgendwohin senden.
 
-**Version: 0.8.0 · Zuletzt aktualisiert: 2026-11-26**
+**Version: 0.9.0 · Zuletzt aktualisiert: 2026-12-11**
 
 [lustrum.chiuta.ro/](https://lustrum.chiuta.ro/)
 
@@ -27,6 +27,11 @@ LUSTRUM findet Datenmüll, Duplikate, ähnliche Fotos und App-Reste und löscht 
 - **Geplantes Aufräumen** — Wöchentlich oder monatlich im Hintergrund, bei ausreichendem Akku: eine Benachrichtigung oder automatisches Bereinigen nur von offensichtlichem Datenmüll, der älter als 24 Stunden ist. Bereinigte Dateien landen immer zuerst im 30-Tage-Papierkorb von LUSTRUM.
 - **Bestes Foto & ähnliche Videos** — In jeder Gruppe ähnlicher Fotos wird die schärfste Kopie zuerst vorgeschlagen. Ähnliche Videos werden an einem Bild aus der Mitte und fast gleicher Länge erkannt.
 - **Systemgestützte Cache-Verkleinerung** — Bittet Android, den Cache anderer Apps durch Speicheranforderung zu leeren. Das Ergebnis hängt vom Gerät ab; keine Root-Magie. Auf gerooteten Telefonen nutzt es zusätzlich Root, um alle Caches zu leeren.
+- **Kopiernachweis** — Löschen Sie nur, was nachweislich woanders existiert: SHA-256-Vergleich mit einer SD-Karte, einem USB-Stick oder einer sha256sum-Liste Ihres Backups. Eine Fingerabdruck-Datei erlaubt auch den Vergleich zweier Geräte ganz ohne Netzwerk.
+- **Foto-Duell** — Ähnliche Fotos treten paarweise gegeneinander an; Sie tippen auf das, das bleiben soll, bis pro Gruppe ein Sieger übrig ist.
+- **Speicher-Tagebuch** — Jeder Scan hinterlässt eine kleine lokale Zusammenfassung: welche Ordner seit dem letzten Mal gewachsen sind und wann der Speicher ungefähr voll ist.
+- **Probe-Quarantäne & Aufräumbeleg** — Gelöschte Dateien können 7 Tage versteckt bleiben, bevor sie überhaupt im Papierkorb landen. Ein per Hash verkettetes lokales Protokoll hält alles fest, was LUSTRUM entfernt hat.
+- **Rezepte, Ritual, Weitergabe** — Aufräumregeln als teilbarer reiner Text, ein geführter Durchgang durch Fotos, die fünf Jahre oder älter sind, papierähnliche Gebrauchsfotos und eine Checkliste vor dem Verkauf des Telefons.
 
 ## In Aktion sehen
 
@@ -88,7 +93,7 @@ Mit den bekanntesten Reinigern, nach deren öffentlichen Beschreibungen (Novembe
 
 ## LUSTRUM holen
 
-Beta — Version 0.8.0. Direkte Installation, ohne Store-Konto.
+Beta — Version 0.9.0. Direkte Installation, ohne Store-Konto.
 
 1. Laden Sie die APK aus der neuesten veröffentlichten Version herunter.
 2. Erlauben Sie die Installation aus dieser Quelle, wenn Android fragt.
@@ -100,7 +105,7 @@ JDK 21, Android SDK, Gradle 8.14+: `gradle assembleRelease` ausführen (`gradle 
 
 ## Stand
 
-Beta. 25 Unit-Tests, 11 instrumentierte Tests auf einem Android-Emulator und ein Smoke-Test des minifizierten Release-Builds laufen in der CI; noch nicht auf einem echten Telefon getestet. Die Übersetzungen sind maschinell und nicht von Muttersprachlern geprüft. Builds ab 0.4.0 teilen einen Signaturschlüssel, Updates werden also über die alte Version installiert (ab 0.3.0 oder früher einmal deinstallieren).
+Beta. 36 Unit-Tests, 14 instrumentierte Tests auf einem Android-Emulator und ein Smoke-Test des minifizierten Release-Builds laufen in der CI; noch nicht auf einem echten Telefon getestet. Die Übersetzungen sind maschinell und nicht von Muttersprachlern geprüft. Builds ab 0.4.0 teilen einen Signaturschlüssel, Updates werden also über die alte Version installiert (ab 0.3.0 oder früher einmal deinstallieren).
 
 ---
 

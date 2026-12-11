@@ -1258,5 +1258,525 @@
   "pt": "Nada a liberar: o Android manteve os caches",
   "de": "Nichts freizugeben: Android hat die Caches behalten",
   "hu": "Nincs mit felszabadítani: az Android megtartotta a gyorsítótárakat"
+ },
+ "lab_title": {
+  "en": "Workshop",
+  "ro": "Atelier",
+  "fr": "Atelier",
+  "it": "Officina",
+  "es": "Taller",
+  "pt": "Oficina",
+  "de": "Werkstatt",
+  "hu": "Műhely"
+ },
+ "lab_open": {
+  "en": "Open the workshop",
+  "ro": "Deschide atelierul",
+  "fr": "Ouvrir l'atelier",
+  "it": "Apri l'officina",
+  "es": "Abrir el taller",
+  "pt": "Abrir a oficina",
+  "de": "Werkstatt öffnen",
+  "hu": "Műhely megnyitása"
+ },
+ "lab_intro": {
+  "en": "Experimental tools. Everything runs on the phone, nothing leaves it.",
+  "ro": "Unelte experimentale. Totul rulează pe telefon, nimic nu pleacă de pe el.",
+  "fr": "Outils expérimentaux. Tout s'exécute sur le téléphone, rien n'en sort.",
+  "it": "Strumenti sperimentali. Tutto gira sul telefono, niente ne esce.",
+  "es": "Herramientas experimentales. Todo se ejecuta en el teléfono, nada sale de él.",
+  "pt": "Ferramentas experimentais. Tudo roda no telefone, nada sai dele.",
+  "de": "Experimentelle Werkzeuge. Alles läuft auf dem Telefon, nichts verlässt es.",
+  "hu": "Kísérleti eszközök. Minden a telefonon fut, semmi nem hagyja el."
+ },
+ "back": {
+  "en": "Back",
+  "ro": "Înapoi",
+  "fr": "Retour",
+  "it": "Indietro",
+  "es": "Atrás",
+  "pt": "Voltar",
+  "de": "Zurück",
+  "hu": "Vissza"
+ },
+ "select_all": {
+  "en": "Select all",
+  "ro": "Selectează tot",
+  "fr": "Tout sélectionner",
+  "it": "Seleziona tutto",
+  "es": "Seleccionar todo",
+  "pt": "Selecionar tudo",
+  "de": "Alle auswählen",
+  "hu": "Összes kijelölése"
+ },
+ "swipe_skip": {
+  "en": "Skip",
+  "ro": "Sari peste",
+  "fr": "Passer",
+  "it": "Salta",
+  "es": "Saltar",
+  "pt": "Pular",
+  "de": "Überspringen",
+  "hu": "Kihagyás"
+ },
+ "swipe_resume": {
+  "en": "Continue the saved session (%1$d marked)",
+  "ro": "Continuă sesiunea salvată (%1$d marcate)",
+  "fr": "Reprendre la session enregistrée (%1$d marqués)",
+  "it": "Continua la sessione salvata (%1$d segnati)",
+  "es": "Continuar la sesión guardada (%1$d marcados)",
+  "pt": "Continuar a sessão salva (%1$d marcados)",
+  "de": "Gespeicherte Sitzung fortsetzen (%1$d markiert)",
+  "hu": "Mentett munkamenet folytatása (%1$d megjelölve)"
+ },
+ "j_title": {
+  "en": "Storage journal",
+  "ro": "Jurnalul spațiului",
+  "fr": "Journal du stockage",
+  "it": "Diario dello spazio",
+  "es": "Diario del almacenamiento",
+  "pt": "Diário do armazenamento",
+  "de": "Speicher-Tagebuch",
+  "hu": "Tárhelynapló"
+ },
+ "j_none": {
+  "en": "Scan on a few different days to see what grows and a forecast.",
+  "ro": "Scanează în câteva zile diferite ca să vezi ce crește și o estimare.",
+  "fr": "Analysez à quelques jours d'intervalle pour voir ce qui grossit et une estimation.",
+  "it": "Esegui la scansione in giorni diversi per vedere cosa cresce e una stima.",
+  "es": "Escanea en días distintos para ver qué crece y una estimación.",
+  "pt": "Verifique em dias diferentes para ver o que cresce e uma estimativa.",
+  "de": "Scannen Sie an verschiedenen Tagen, um Wachstum und eine Prognose zu sehen.",
+  "hu": "Vizsgálj több különböző napon, hogy lásd, mi nő, és becslést kapj."
+ },
+ "j_full": {
+  "en": "At this pace the storage fills up in about %1$d days.",
+  "ro": "În ritmul acesta, spațiul se umple în aproximativ %1$d zile.",
+  "fr": "À ce rythme, le stockage sera plein dans environ %1$d jours.",
+  "it": "Di questo passo lo spazio si riempie in circa %1$d giorni.",
+  "es": "A este ritmo, el almacenamiento se llenará en unos %1$d días.",
+  "pt": "Nesse ritmo, o armazenamento enche em cerca de %1$d dias.",
+  "de": "Bei diesem Tempo ist der Speicher in etwa %1$d Tagen voll.",
+  "hu": "Ilyen ütemben a tárhely körülbelül %1$d nap alatt megtelik."
+ },
+ "j_stable": {
+  "en": "No growth trend detected yet.",
+  "ro": "Nicio tendință de creștere detectată încă.",
+  "fr": "Aucune tendance de croissance détectée pour l'instant.",
+  "it": "Nessuna tendenza di crescita rilevata finora.",
+  "es": "Aún no se detecta tendencia de crecimiento.",
+  "pt": "Nenhuma tendência de crescimento detectada ainda.",
+  "de": "Noch kein Wachstumstrend erkannt.",
+  "hu": "Még nincs kimutatható növekedési trend."
+ },
+ "j_since": {
+  "en": "Changes since %1$s:",
+  "ro": "Schimbări față de %1$s:",
+  "fr": "Changements depuis le %1$s :",
+  "it": "Variazioni dal %1$s:",
+  "es": "Cambios desde %1$s:",
+  "pt": "Mudanças desde %1$s:",
+  "de": "Änderungen seit %1$s:",
+  "hu": "Változások %1$s óta:"
+ },
+ "rit_title": {
+  "en": "The Lustrum ritual",
+  "ro": "Ritualul Lustrum",
+  "fr": "Le rituel Lustrum",
+  "it": "Il rituale Lustrum",
+  "es": "El ritual Lustrum",
+  "pt": "O ritual Lustrum",
+  "de": "Das Lustrum-Ritual",
+  "hu": "A Lustrum-rituálé"
+ },
+ "rit_text": {
+  "en": "In ancient Rome a lustrum was a purification held every five years. Go through your photos and videos from five or more years ago (or from your oldest year) in the Swiper.",
+  "ro": "În Roma antică, lustrum era o purificare ținută o dată la cinci ani. Treci prin pozele și videoclipurile de acum cinci ani sau mai vechi (ori din cel mai vechi an) în Swiper.",
+  "fr": "Dans la Rome antique, le lustrum était une purification célébrée tous les cinq ans. Passez en revue dans le Swiper vos photos et vidéos d'il y a cinq ans ou plus (ou de votre année la plus ancienne).",
+  "it": "Nell'antica Roma il lustrum era una purificazione celebrata ogni cinque anni. Scorri nello Swiper foto e video di cinque o più anni fa (o del tuo anno più vecchio).",
+  "es": "En la antigua Roma, el lustrum era una purificación celebrada cada cinco años. Repasa en el Swiper tus fotos y vídeos de hace cinco años o más (o de tu año más antiguo).",
+  "pt": "Na Roma antiga, o lustrum era uma purificação realizada a cada cinco anos. Revise no Swiper suas fotos e vídeos de cinco anos atrás ou mais (ou do seu ano mais antigo).",
+  "de": "Im alten Rom war das Lustrum eine Reinigung alle fünf Jahre. Gehen Sie im Swiper Fotos und Videos durch, die fünf Jahre oder älter sind (oder aus Ihrem ältesten Jahr stammen).",
+  "hu": "Az ókori Rómában a lustrum ötévente tartott megtisztulás volt. Nézd át a Swiperben az öt évnél régebbi (vagy a legrégebbi évedből való) fotókat és videókat."
+ },
+ "rit_start": {
+  "en": "Begin the ritual (%1$d)",
+  "ro": "Începe ritualul (%1$d)",
+  "fr": "Commencer le rituel (%1$d)",
+  "it": "Inizia il rituale (%1$d)",
+  "es": "Empezar el ritual (%1$d)",
+  "pt": "Começar o ritual (%1$d)",
+  "de": "Ritual beginnen (%1$d)",
+  "hu": "Rituálé indítása (%1$d)"
+ },
+ "ut_title": {
+  "en": "Expired utility photos",
+  "ro": "Poze utilitare expirate",
+  "fr": "Photos utilitaires périmées",
+  "it": "Foto di servizio scadute",
+  "es": "Fotos utilitarias caducadas",
+  "pt": "Fotos utilitárias vencidas",
+  "de": "Abgelaufene Gebrauchsfotos",
+  "hu": "Lejárt segédfotók"
+ },
+ "ut_text": {
+  "en": "Finds photos that look like paper (receipts, tickets, notes) and are older than 90 days. It is a rough heuristic: review before deleting.",
+  "ro": "Găsește pozele care arată a hârtie (bonuri, bilete, notițe) și sunt mai vechi de 90 de zile. E o euristică aproximativă: verifică înainte de ștergere.",
+  "fr": "Trouve les photos qui ressemblent à du papier (tickets, billets, notes) et ont plus de 90 jours. Heuristique approximative : vérifiez avant de supprimer.",
+  "it": "Trova le foto che sembrano carta (scontrini, biglietti, appunti) più vecchie di 90 giorni. È un'euristica approssimativa: controlla prima di eliminare.",
+  "es": "Encuentra fotos que parecen papel (recibos, billetes, notas) con más de 90 días. Es una heurística aproximada: revisa antes de eliminar.",
+  "pt": "Encontra fotos que parecem papel (recibos, bilhetes, anotações) com mais de 90 dias. É uma heurística aproximada: revise antes de excluir.",
+  "de": "Findet Fotos, die wie Papier aussehen (Belege, Tickets, Notizen) und älter als 90 Tage sind. Eine grobe Heuristik: vor dem Löschen prüfen.",
+  "hu": "Megkeresi a papírnak látszó (blokk, jegy, jegyzet), 90 napnál régebbi fotókat. Közelítő heurisztika: törlés előtt nézd át."
+ },
+ "ut_find": {
+  "en": "Find them",
+  "ro": "Caută-le",
+  "fr": "Les trouver",
+  "it": "Trovale",
+  "es": "Buscarlas",
+  "pt": "Encontrar",
+  "de": "Suchen",
+  "hu": "Keresés"
+ },
+ "rc_title": {
+  "en": "Recipes",
+  "ro": "Rețete",
+  "fr": "Recettes",
+  "it": "Ricette",
+  "es": "Recetas",
+  "pt": "Receitas",
+  "de": "Rezepte",
+  "hu": "Receptek"
+ },
+ "rc_text": {
+  "en": "Cleaning rules as plain text that you can edit and share: export, edit Documents/LUSTRUM/recipes.txt, import.",
+  "ro": "Reguli de curățare ca text simplu, pe care le poți edita și partaja: exportă, editează Documents/LUSTRUM/recipes.txt, importă.",
+  "fr": "Des règles de nettoyage en texte brut, à modifier et partager : exportez, modifiez Documents/LUSTRUM/recipes.txt, importez.",
+  "it": "Regole di pulizia in testo semplice da modificare e condividere: esporta, modifica Documents/LUSTRUM/recipes.txt, importa.",
+  "es": "Reglas de limpieza en texto plano para editar y compartir: exporta, edita Documents/LUSTRUM/recipes.txt, importa.",
+  "pt": "Regras de limpeza em texto simples para editar e compartilhar: exporte, edite Documents/LUSTRUM/recipes.txt, importe.",
+  "de": "Aufräumregeln als reiner Text zum Bearbeiten und Teilen: exportieren, Documents/LUSTRUM/recipes.txt bearbeiten, importieren.",
+  "hu": "Tisztítási szabályok egyszerű szövegként, szerkeszthetők és megoszthatók: exportáld, szerkeszd a Documents/LUSTRUM/recipes.txt fájlt, importáld."
+ },
+ "rc_export": {
+  "en": "Export",
+  "ro": "Exportă",
+  "fr": "Exporter",
+  "it": "Esporta",
+  "es": "Exportar",
+  "pt": "Exportar",
+  "de": "Exportieren",
+  "hu": "Exportálás"
+ },
+ "rc_import": {
+  "en": "Import",
+  "ro": "Importă",
+  "fr": "Importer",
+  "it": "Importa",
+  "es": "Importar",
+  "pt": "Importar",
+  "de": "Importieren",
+  "hu": "Importálás"
+ },
+ "pf_title": {
+  "en": "Proof of copy",
+  "ro": "Dovadă de copie",
+  "fr": "Preuve de copie",
+  "it": "Prova di copia",
+  "es": "Prueba de copia",
+  "pt": "Prova de cópia",
+  "de": "Kopiernachweis",
+  "hu": "Másolat igazolása"
+ },
+ "pf_text": {
+  "en": "Delete only what provably exists elsewhere. Export this phone's fingerprint to compare on another device, or compare with a .sha256 list made from your backup (for example with sha256sum) and copied to the phone, or with an SD card or USB drive.",
+  "ro": "Șterge doar ce există dovedit în altă parte. Exportă amprenta acestui telefon ca s-o compari pe alt dispozitiv sau compară cu o listă .sha256 făcută din copia ta de siguranță (de exemplu cu sha256sum) și copiată pe telefon, ori cu un card SD sau un stick USB.",
+  "fr": "Ne supprimez que ce qui existe de façon prouvée ailleurs. Exportez l'empreinte de ce téléphone pour la comparer sur un autre appareil, ou comparez avec une liste .sha256 créée depuis votre sauvegarde (par exemple avec sha256sum) et copiée sur le téléphone, ou avec une carte SD ou une clé USB.",
+  "it": "Elimina solo ciò che esiste in modo dimostrato altrove. Esporta l'impronta di questo telefono per confrontarla su un altro dispositivo, oppure confronta con un elenco .sha256 creato dal tuo backup (ad esempio con sha256sum) e copiato sul telefono, o con una scheda SD o una chiavetta USB.",
+  "es": "Elimina solo lo que existe de forma demostrada en otro lugar. Exporta la huella de este teléfono para compararla en otro dispositivo, o compara con una lista .sha256 creada desde tu copia de seguridad (por ejemplo con sha256sum) y copiada al teléfono, o con una tarjeta SD o memoria USB.",
+  "pt": "Exclua apenas o que comprovadamente existe em outro lugar. Exporte a impressão digital deste telefone para comparar em outro aparelho, ou compare com uma lista .sha256 feita do seu backup (por exemplo com sha256sum) e copiada para o telefone, ou com um cartão SD ou pendrive.",
+  "de": "Löschen Sie nur, was nachweislich woanders existiert. Exportieren Sie den Fingerabdruck dieses Telefons zum Vergleich auf einem anderen Gerät, oder vergleichen Sie mit einer .sha256-Liste aus Ihrem Backup (z. B. mit sha256sum erstellt) auf dem Telefon, oder mit einer SD-Karte oder einem USB-Stick.",
+  "hu": "Csak azt töröld, ami igazoltan megvan máshol. Exportáld a telefon ujjlenyomatát, hogy másik eszközön összevesd, vagy hasonlítsd össze a biztonsági mentésedből készült (például sha256sum-mal létrehozott) és a telefonra másolt .sha256 listával, illetve SD-kártyával vagy USB-meghajtóval."
+ },
+ "pf_export": {
+  "en": "Export this phone's fingerprint",
+  "ro": "Exportă amprenta acestui telefon",
+  "fr": "Exporter l'empreinte de ce téléphone",
+  "it": "Esporta l'impronta di questo telefono",
+  "es": "Exportar la huella de este teléfono",
+  "pt": "Exportar a impressão digital deste telefone",
+  "de": "Fingerabdruck dieses Telefons exportieren",
+  "hu": "A telefon ujjlenyomatának exportálása"
+ },
+ "pf_compare": {
+  "en": "Compare with %1$s",
+  "ro": "Compară cu %1$s",
+  "fr": "Comparer avec %1$s",
+  "it": "Confronta con %1$s",
+  "es": "Comparar con %1$s",
+  "pt": "Comparar com %1$s",
+  "de": "Vergleichen mit %1$s",
+  "hu": "Összevetés ezzel: %1$s"
+ },
+ "pf_none": {
+  "en": "No .sha256 list or second storage found. Add one and scan again.",
+  "ro": "Nicio listă .sha256 și niciun al doilea spațiu de stocare. Adaugă una și scanează din nou.",
+  "fr": "Aucune liste .sha256 ni second stockage trouvé. Ajoutez-en un et relancez l'analyse.",
+  "it": "Nessun elenco .sha256 né secondo archivio trovato. Aggiungine uno e ripeti la scansione.",
+  "es": "No se encontró ninguna lista .sha256 ni segundo almacenamiento. Añade uno y vuelve a escanear.",
+  "pt": "Nenhuma lista .sha256 nem segundo armazenamento encontrado. Adicione um e verifique de novo.",
+  "de": "Keine .sha256-Liste und kein zweiter Speicher gefunden. Fügen Sie eine hinzu und scannen Sie erneut.",
+  "hu": "Nincs .sha256 lista vagy második tároló. Adj hozzá egyet, és vizsgálj újra."
+ },
+ "pf_result": {
+  "en": "%1$d files provably exist in the copy",
+  "ro": "%1$d fișiere există dovedit în copie",
+  "fr": "%1$d fichiers existent de façon prouvée dans la copie",
+  "it": "%1$d file esistono in modo dimostrato nella copia",
+  "es": "%1$d archivos existen de forma demostrada en la copia",
+  "pt": "%1$d arquivos existem comprovadamente na cópia",
+  "de": "%1$d Dateien existieren nachweislich in der Kopie",
+  "hu": "%1$d fájl igazoltan megvan a másolatban"
+ },
+ "q_title": {
+  "en": "Trial quarantine",
+  "ro": "Carantină de probă",
+  "fr": "Quarantaine d'essai",
+  "it": "Quarantena di prova",
+  "es": "Cuarentena de prueba",
+  "pt": "Quarentena de teste",
+  "de": "Probe-Quarantäne",
+  "hu": "Próbakarantén"
+ },
+ "q_switch": {
+  "en": "Hide deleted files for 7 days before they go to the trash",
+  "ro": "Ascunde fișierele șterse 7 zile înainte să ajungă în coș",
+  "fr": "Masquer les fichiers supprimés pendant 7 jours avant la corbeille",
+  "it": "Nascondi i file eliminati per 7 giorni prima del cestino",
+  "es": "Ocultar los archivos eliminados 7 días antes de la papelera",
+  "pt": "Ocultar os arquivos excluídos por 7 dias antes da lixeira",
+  "de": "Gelöschte Dateien 7 Tage verstecken, bevor sie in den Papierkorb kommen",
+  "hu": "A törölt fájlok elrejtése 7 napig, mielőtt a kukába kerülnek"
+ },
+ "q_info": {
+  "en": "In quarantine: %1$d files · %2$s",
+  "ro": "În carantină: %1$d fișiere · %2$s",
+  "fr": "En quarantaine : %1$d fichiers · %2$s",
+  "it": "In quarantena: %1$d file · %2$s",
+  "es": "En cuarentena: %1$d archivos · %2$s",
+  "pt": "Em quarentena: %1$d arquivos · %2$s",
+  "de": "In Quarantäne: %1$d Dateien · %2$s",
+  "hu": "Karanténban: %1$d fájl · %2$s"
+ },
+ "q_restore": {
+  "en": "Restore all",
+  "ro": "Restaurează tot",
+  "fr": "Tout restaurer",
+  "it": "Ripristina tutto",
+  "es": "Restaurar todo",
+  "pt": "Restaurar tudo",
+  "de": "Alle wiederherstellen",
+  "hu": "Összes visszaállítása"
+ },
+ "vm_quarantined": {
+  "en": "Quarantined: %1$d files · %2$s",
+  "ro": "În carantină: %1$d fișiere · %2$s",
+  "fr": "Mis en quarantaine : %1$d fichiers · %2$s",
+  "it": "In quarantena: %1$d file · %2$s",
+  "es": "En cuarentena: %1$d archivos · %2$s",
+  "pt": "Em quarentena: %1$d arquivos · %2$s",
+  "de": "In Quarantäne verschoben: %1$d Dateien · %2$s",
+  "hu": "Karanténba helyezve: %1$d fájl · %2$s"
+ },
+ "rcp_title": {
+  "en": "Cleaning receipt",
+  "ro": "Chitanța de curățare",
+  "fr": "Reçu de nettoyage",
+  "it": "Ricevuta di pulizia",
+  "es": "Recibo de limpieza",
+  "pt": "Recibo de limpeza",
+  "de": "Aufräumbeleg",
+  "hu": "Tisztítási nyugta"
+ },
+ "rcp_text": {
+  "en": "A local, hash-chained log of everything LUSTRUM has removed. Editing any line afterwards breaks the chain.",
+  "ro": "Un jurnal local, înlănțuit prin hash, cu tot ce a șters LUSTRUM. Modificarea ulterioară a oricărui rând rupe lanțul.",
+  "fr": "Un journal local, chaîné par hachage, de tout ce que LUSTRUM a supprimé. Modifier une ligne après coup brise la chaîne.",
+  "it": "Un registro locale, concatenato con hash, di tutto ciò che LUSTRUM ha rimosso. Modificare una riga in seguito spezza la catena.",
+  "es": "Un registro local, encadenado por hash, de todo lo que LUSTRUM ha eliminado. Modificar después cualquier línea rompe la cadena.",
+  "pt": "Um registro local, encadeado por hash, de tudo o que o LUSTRUM removeu. Editar qualquer linha depois quebra a cadeia.",
+  "de": "Ein lokales, per Hash verkettetes Protokoll von allem, was LUSTRUM entfernt hat. Jede nachträgliche Änderung bricht die Kette.",
+  "hu": "Helyi, hash-lánccal védett napló mindenről, amit a LUSTRUM eltávolított. Bármely sor utólagos módosítása megszakítja a láncot."
+ },
+ "rcp_info": {
+  "en": "%1$d entries · chain intact",
+  "ro": "%1$d înregistrări · lanț intact",
+  "fr": "%1$d entrées · chaîne intacte",
+  "it": "%1$d voci · catena intatta",
+  "es": "%1$d entradas · cadena intacta",
+  "pt": "%1$d entradas · cadeia intacta",
+  "de": "%1$d Einträge · Kette intakt",
+  "hu": "%1$d bejegyzés · a lánc ép"
+ },
+ "rcp_broken": {
+  "en": "%1$d entries · chain BROKEN",
+  "ro": "%1$d înregistrări · lanț RUPT",
+  "fr": "%1$d entrées · chaîne BRISÉE",
+  "it": "%1$d voci · catena SPEZZATA",
+  "es": "%1$d entradas · cadena ROTA",
+  "pt": "%1$d entradas · cadeia QUEBRADA",
+  "de": "%1$d Einträge · Kette GEBROCHEN",
+  "hu": "%1$d bejegyzés · a lánc MEGSZAKADT"
+ },
+ "ho_title": {
+  "en": "Handing the phone over",
+  "ro": "Predarea telefonului",
+  "fr": "Céder le téléphone",
+  "it": "Cedere il telefono",
+  "es": "Entregar el teléfono",
+  "pt": "Entregar o telefone",
+  "de": "Telefon weitergeben",
+  "hu": "A telefon átadása"
+ },
+ "ho_text": {
+  "en": "Before you sell or give the phone away:",
+  "ro": "Înainte să vinzi sau să dai telefonul:",
+  "fr": "Avant de vendre ou de donner le téléphone :",
+  "it": "Prima di vendere o regalare il telefono:",
+  "es": "Antes de vender o regalar el teléfono:",
+  "pt": "Antes de vender ou doar o telefone:",
+  "de": "Bevor Sie das Telefon verkaufen oder verschenken:",
+  "hu": "Mielőtt eladod vagy elajándékozod a telefont:"
+ },
+ "ho_left": {
+  "en": "Still on the phone: %1$d photos and videos (%2$s), %3$d documents (%4$s).",
+  "ro": "Încă pe telefon: %1$d poze și videoclipuri (%2$s), %3$d documente (%4$s).",
+  "fr": "Encore sur le téléphone : %1$d photos et vidéos (%2$s), %3$d documents (%4$s).",
+  "it": "Ancora sul telefono: %1$d foto e video (%2$s), %3$d documenti (%4$s).",
+  "es": "Aún en el teléfono: %1$d fotos y vídeos (%2$s), %3$d documentos (%4$s).",
+  "pt": "Ainda no telefone: %1$d fotos e vídeos (%2$s), %3$d documentos (%4$s).",
+  "de": "Noch auf dem Telefon: %1$d Fotos und Videos (%2$s), %3$d Dokumente (%4$s).",
+  "hu": "Még a telefonon: %1$d fotó és videó (%2$s), %3$d dokumentum (%4$s)."
+ },
+ "ho_s1": {
+  "en": "Copy what you want to keep and check the copy with Proof of copy.",
+  "ro": "Copiază ce vrei să păstrezi și verifică copia cu Dovada de copie.",
+  "fr": "Copiez ce que vous voulez garder et vérifiez la copie avec Preuve de copie.",
+  "it": "Copia ciò che vuoi tenere e verifica la copia con Prova di copia.",
+  "es": "Copia lo que quieras conservar y comprueba la copia con Prueba de copia.",
+  "pt": "Copie o que deseja manter e confira a cópia com Prova de cópia.",
+  "de": "Kopieren Sie, was Sie behalten möchten, und prüfen Sie die Kopie mit dem Kopiernachweis.",
+  "hu": "Másold át, amit meg akarsz tartani, és ellenőrizd a másolatot a Másolat igazolásával."
+ },
+ "ho_s2": {
+  "en": "Empty the trash and the quarantine.",
+  "ro": "Golește coșul și carantina.",
+  "fr": "Videz la corbeille et la quarantaine.",
+  "it": "Svuota il cestino e la quarantena.",
+  "es": "Vacía la papelera y la cuarentena.",
+  "pt": "Esvazie a lixeira e a quarentena.",
+  "de": "Leeren Sie Papierkorb und Quarantäne.",
+  "hu": "Ürítsd ki a kukát és a karantént."
+ },
+ "ho_s3": {
+  "en": "Sign out of your accounts.",
+  "ro": "Deconectează-te din conturi.",
+  "fr": "Déconnectez-vous de vos comptes.",
+  "it": "Esci dai tuoi account.",
+  "es": "Cierra sesión en tus cuentas.",
+  "pt": "Saia das suas contas.",
+  "de": "Melden Sie sich von Ihren Konten ab.",
+  "hu": "Jelentkezz ki a fiókjaidból."
+ },
+ "ho_s4": {
+  "en": "Take out the SIM and memory cards.",
+  "ro": "Scoate cartela SIM și cardul de memorie.",
+  "fr": "Retirez la carte SIM et la carte mémoire.",
+  "it": "Rimuovi la SIM e la scheda di memoria.",
+  "es": "Saca la SIM y la tarjeta de memoria.",
+  "pt": "Retire o chip e o cartão de memória.",
+  "de": "Entnehmen Sie SIM- und Speicherkarte.",
+  "hu": "Vedd ki a SIM- és a memóriakártyát."
+ },
+ "ho_s5": {
+  "en": "Do a factory reset from the system settings. LUSTRUM cannot do it for you.",
+  "ro": "Fă o resetare din fabrică din setările sistemului. LUSTRUM nu o poate face în locul tău.",
+  "fr": "Faites une réinitialisation d'usine depuis les paramètres système. LUSTRUM ne peut pas le faire pour vous.",
+  "it": "Esegui un ripristino di fabbrica dalle impostazioni di sistema. LUSTRUM non può farlo al posto tuo.",
+  "es": "Haz un restablecimiento de fábrica desde los ajustes del sistema. LUSTRUM no puede hacerlo por ti.",
+  "pt": "Faça a restauração de fábrica nas configurações do sistema. O LUSTRUM não pode fazer isso por você.",
+  "de": "Setzen Sie das Gerät in den Systemeinstellungen auf Werkseinstellungen zurück. LUSTRUM kann das nicht für Sie tun.",
+  "hu": "Végezz gyári visszaállítást a rendszerbeállításokban. A LUSTRUM ezt nem tudja megtenni helyetted."
+ },
+ "duel_btn": {
+  "en": "Photo duel",
+  "ro": "Duel de poze",
+  "fr": "Duel de photos",
+  "it": "Duello di foto",
+  "es": "Duelo de fotos",
+  "pt": "Duelo de fotos",
+  "de": "Foto-Duell",
+  "hu": "Fotópárbaj"
+ },
+ "duel_title": {
+  "en": "Group %1$d of %2$d — tap the photo you want to keep",
+  "ro": "Grupul %1$d din %2$d — atinge poza pe care vrei s-o păstrezi",
+  "fr": "Groupe %1$d sur %2$d — touchez la photo à garder",
+  "it": "Gruppo %1$d di %2$d — tocca la foto da tenere",
+  "es": "Grupo %1$d de %2$d — toca la foto que quieres conservar",
+  "pt": "Grupo %1$d de %2$d — toque na foto que deseja manter",
+  "de": "Gruppe %1$d von %2$d — tippen Sie auf das Foto, das bleiben soll",
+  "hu": "%1$d. csoport / %2$d — koppints a megtartandó fotóra"
+ },
+ "duel_both": {
+  "en": "Keep both",
+  "ro": "Păstrează ambele",
+  "fr": "Garder les deux",
+  "it": "Tieni entrambe",
+  "es": "Conservar ambas",
+  "pt": "Manter ambas",
+  "de": "Beide behalten",
+  "hu": "Mindkettő marad"
+ },
+ "duel_done": {
+  "en": "Duel finished: %1$d photos marked for deletion",
+  "ro": "Duel încheiat: %1$d poze marcate pentru ștergere",
+  "fr": "Duel terminé : %1$d photos marquées pour suppression",
+  "it": "Duello finito: %1$d foto segnate per l'eliminazione",
+  "es": "Duelo terminado: %1$d fotos marcadas para eliminar",
+  "pt": "Duelo encerrado: %1$d fotos marcadas para exclusão",
+  "de": "Duell beendet: %1$d Fotos zum Löschen markiert",
+  "hu": "Párbaj vége: %1$d fotó törlésre jelölve"
+ },
+ "vm_saved": {
+  "en": "Saved: %1$s",
+  "ro": "Salvat: %1$s",
+  "fr": "Enregistré : %1$s",
+  "it": "Salvato: %1$s",
+  "es": "Guardado: %1$s",
+  "pt": "Salvo: %1$s",
+  "de": "Gespeichert: %1$s",
+  "hu": "Mentve: %1$s"
+ },
+ "vm_failed": {
+  "en": "That did not work: %1$s",
+  "ro": "Nu a mers: %1$s",
+  "fr": "Échec : %1$s",
+  "it": "Non riuscito: %1$s",
+  "es": "No funcionó: %1$s",
+  "pt": "Não funcionou: %1$s",
+  "de": "Fehlgeschlagen: %1$s",
+  "hu": "Nem sikerült: %1$s"
+ },
+ "vm_imported": {
+  "en": "Recipes imported: %1$d",
+  "ro": "Rețete importate: %1$d",
+  "fr": "Recettes importées : %1$d",
+  "it": "Ricette importate: %1$d",
+  "es": "Recetas importadas: %1$d",
+  "pt": "Receitas importadas: %1$d",
+  "de": "Rezepte importiert: %1$d",
+  "hu": "Importált receptek: %1$d"
  }
 }

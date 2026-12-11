@@ -6,7 +6,7 @@
 
 A LUSTRUM megtalálja a felesleges fájlokat, duplikátumokat, hasonló fotókat és az alkalmazások maradványait, és csak a jóváhagyásoddal törli őket. Nincs INTERNET-engedélye, így fizikailag sem tud semmit sehová küldeni.
 
-**Verzió: 0.8.0 · Utolsó frissítés: 2026-11-26**
+**Verzió: 0.9.0 · Utolsó frissítés: 2026-12-11**
 
 [lustrum.chiuta.ro/](https://lustrum.chiuta.ro/)
 
@@ -27,6 +27,11 @@ A LUSTRUM megtalálja a felesleges fájlokat, duplikátumokat, hasonló fotókat
 - **Ütemezett tisztítás** — Hetente vagy havonta, a háttérben, megfelelő akkumulátorszintnél: értesítés, vagy csak a 24 óránál régebbi, egyértelműen felesleges fájlok automatikus törlése. A megtisztított fájlok mindig előbb a 30 napos LUSTRUM-kukába kerülnek.
 - **Legjobb fotó és hasonló videók** — A hasonló fotók csoportjaiban a legélesebb másolatot javasolja először. A hasonló videókat egy középső képkocka és a közel azonos hossz alapján párosítja.
 - **Rendszer által segített gyorsítótár-csökkentés** — Az Androidot kéri, hogy tárhely igénylésével szabadítsa fel más alkalmazások gyorsítótárát. Az eredmény eszközfüggő; root-varázslat nincs. Rootolt telefonokon rootot is használ az összes gyorsítótár törléséhez.
+- **Másolat igazolása** — Csak azt töröld, ami igazoltan megvan máshol: SHA-256 összevetés SD-kártyával, USB-meghajtóval vagy a mentésedből készült sha256sum listával. Egy ujjlenyomatfájllal két eszköz hálózat nélkül is összevethető.
+- **Fotópárbaj** — A hasonló fotók párosával mérkőznek; arra koppintasz, amelyik maradjon, míg csoportonként egyetlen győztes marad.
+- **Tárhelynapló** — Minden vizsgálat kis helyi összegzést hagy: mely mappák nőttek a legutóbbi óta, és nagyjából mikor telik meg a tárhely.
+- **Próbakarantén és tisztítási nyugta** — A törölt fájlok 7 napig rejtve maradhatnak, mielőtt egyáltalán a kukába kerülnének. Egy hash-lánccal védett helyi napló rögzít mindent, amit a LUSTRUM eltávolított.
+- **Receptek, rituálé, átadás** — Megosztható, egyszerű szöveges tisztítási szabályok, vezetett áttekintés az öt évnél régebbi fotókon, papírnak látszó segédfotók és ellenőrzőlista a telefon eladása előtt.
 
 ## Működés közben
 
@@ -88,7 +93,7 @@ A legismertebb tisztítókkal szemben, nyilvános leírásaik alapján (2026. no
 
 ## Szerezd meg a LUSTRUM-ot
 
-Béta — 0.8.0 verzió. Közvetlenül telepíthető, áruházi fiók nélkül.
+Béta — 0.9.0 verzió. Közvetlenül telepíthető, áruházi fiók nélkül.
 
 1. Töltsd le az APK-t a legújabb kiadásból.
 2. Engedélyezd a telepítést erről a forrásról, amikor az Android rákérdez.
@@ -100,7 +105,7 @@ JDK 21, Android SDK, Gradle 8.14+: futtasd a `gradle assembleRelease` parancsot 
 
 ## Állapot
 
-Béta. 25 egységteszt, 11 műszerezett teszt Android-emulátoron és a minifikált release build füsttesztje fut a CI-ben; fizikai telefonon még nem tesztelve. A fordítások gépiek, anyanyelvi beszélők nem ellenőrizték. A 0.4.0-tól kezdve a buildek közös aláírókulcsot használnak, így a frissítés a régire települ (0.3.0 vagy korábbi esetén egyszer távolítsd el).
+Béta. 36 egységteszt, 14 műszerezett teszt Android-emulátoron és a minifikált release build füsttesztje fut a CI-ben; fizikai telefonon még nem tesztelve. A fordítások gépiek, anyanyelvi beszélők nem ellenőrizték. A 0.4.0-tól kezdve a buildek közös aláírókulcsot használnak, így a frissítés a régire települ (0.3.0 vagy korábbi esetén egyszer távolítsd el).
 
 ---
 

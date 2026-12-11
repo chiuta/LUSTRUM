@@ -6,7 +6,7 @@
 
 LUSTRUM găsește resturi, duplicate, fotografii asemănătoare și rămășițe de aplicații și le șterge doar cu acordul tău. Nu are permisiunea INTERNET, deci nu poate trimite nimic nicăieri.
 
-**Versiune: 0.8.0 · Ultima actualizare: 2026-11-26**
+**Versiune: 0.9.0 · Ultima actualizare: 2026-12-11**
 
 [lustrum.chiuta.ro/](https://lustrum.chiuta.ro/)
 
@@ -27,6 +27,11 @@ LUSTRUM găsește resturi, duplicate, fotografii asemănătoare și rămășițe
 - **Curățare programată** — Săptămânal sau lunar, în fundal, cu baterie suficientă: o notificare sau curățarea automată doar a resturilor evidente mai vechi de 24 de ore. Fișierele curățate merg întotdeauna întâi în coșul LUSTRUM de 30 de zile.
 - **Poza cea mai bună și videoclipuri asemănătoare** — În fiecare grup de poze asemănătoare, cea mai clară copie e propusă prima. Videoclipurile asemănătoare sunt potrivite după un cadru din mijloc și o durată aproape identică.
 - **Reducerea cache-ului, asistată de sistem** — Cere Android să elibereze datele din cache ale altor aplicații, solicitând spațiu. Rezultatul diferă între dispozitive; nu există magie la nivel de root. Pe telefoanele cu root folosește și root pentru a goli toate cache-urile.
+- **Dovadă de copie** — Șterge doar ce există dovedit în altă parte: compară SHA-256 cu un card SD, un stick USB sau o listă sha256sum din copia ta de siguranță. Un fișier-amprentă permite și compararea a două dispozitive fără rețea.
+- **Duel de poze** — Pozele asemănătoare stau față în față, două câte două; atingi pe cea de păstrat până rămâne o singură câștigătoare în fiecare grup.
+- **Jurnalul spațiului** — Fiecare scanare lasă un mic rezumat local: ce foldere au crescut de data trecută și cam când se umple spațiul.
+- **Carantină de probă și chitanță de curățare** — Fișierele șterse pot sta ascunse 7 zile înainte să ajungă măcar în coș. Un jurnal local înlănțuit prin hash consemnează tot ce a șters LUSTRUM.
+- **Rețete, ritual, predare** — Reguli de curățare ca text simplu partajabil, o trecere ghidată prin pozele de acum cinci ani sau mai vechi, poze utilitare care arată a hârtie și o listă de verificare înainte de vânzarea telefonului.
 
 ## Vezi-l în acțiune
 
@@ -88,7 +93,7 @@ Față de cele mai cunoscute curățătoare, pe baza descrierilor lor publice (n
 
 ## Obține LUSTRUM
 
-Beta — versiunea 0.8.0. Se instalează direct; nu ai nevoie de cont de magazin.
+Beta — versiunea 0.9.0. Se instalează direct; nu ai nevoie de cont de magazin.
 
 1. Descarcă APK-ul din ultima versiune publicată.
 2. Permite instalarea din această sursă când Android te întreabă.
@@ -100,7 +105,7 @@ JDK 21, Android SDK, Gradle 8.14+: rulează `gradle assembleRelease` (`gradle te
 
 ## Stare
 
-Beta. 25 de teste unitare, 11 teste instrumentate pe un emulator Android și un test de fum al versiunii release minificate rulează în CI; încă netestat pe un telefon fizic. Traducerile sunt automate și nerevizuite de vorbitori nativi. Versiunile de la 0.4.0 încoace au aceeași cheie de semnare, deci actualizările se instalează peste cea veche (de la 0.3.0 sau mai vechi, dezinstalează o dată).
+Beta. 36 de teste unitare, 14 teste instrumentate pe un emulator Android și un test de fum al versiunii release minificate rulează în CI; încă netestat pe un telefon fizic. Traducerile sunt automate și nerevizuite de vorbitori nativi. Versiunile de la 0.4.0 încoace au aceeași cheie de semnare, deci actualizările se instalează peste cea veche (de la 0.3.0 sau mai vechi, dezinstalează o dată).
 
 ---
 

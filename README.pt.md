@@ -6,7 +6,7 @@
 
 O LUSTRUM encontra arquivos inúteis, duplicatas, fotos parecidas e sobras de aplicativos, e só os apaga com a sua autorização. Ele não tem a permissão INTERNET, então não consegue enviar nada para lugar nenhum.
 
-**Versão: 0.8.0 · Última atualização: 2026-11-26**
+**Versão: 0.9.0 · Última atualização: 2026-12-11**
 
 [lustrum.chiuta.ro/](https://lustrum.chiuta.ro/)
 
@@ -27,6 +27,11 @@ O LUSTRUM encontra arquivos inúteis, duplicatas, fotos parecidas e sobras de ap
 - **Limpeza agendada** — Semanal ou mensal, em segundo plano, com bateria suficiente: uma notificação, ou limpeza automática apenas do lixo óbvio com mais de 24 horas. Os arquivos limpos vão sempre primeiro para a lixeira LUSTRUM de 30 dias.
 - **Melhor foto e vídeos parecidos** — Em cada grupo de fotos parecidas, a cópia mais nítida é sugerida primeiro. Vídeos parecidos são identificados por um quadro do meio e duração quase idêntica.
 - **Redução de cache assistida pelo sistema** — Pede ao Android que libere o cache de outros apps solicitando espaço. O resultado varia conforme o aparelho; sem mágica de root. Em telefones com root também usa root para limpar todos os caches.
+- **Prova de cópia** — Exclua apenas o que comprovadamente existe em outro lugar: compare os SHA-256 com um cartão SD, um pendrive ou uma lista sha256sum do seu backup. Um arquivo de impressão digital também permite comparar dois aparelhos sem rede.
+- **Duelo de fotos** — Fotos parecidas se enfrentam duas a duas; você toca na que quer manter até sobrar uma só em cada grupo.
+- **Diário do armazenamento** — Cada verificação deixa um pequeno resumo local: quais pastas cresceram desde a última vez e mais ou menos quando o armazenamento vai encher.
+- **Quarentena de teste e recibo de limpeza** — Arquivos excluídos podem ficar ocultos por 7 dias antes mesmo de chegar à lixeira. Um registro local encadeado por hash anota tudo o que o LUSTRUM removeu.
+- **Receitas, ritual, entrega** — Regras de limpeza em texto simples compartilhável, uma revisão guiada das fotos de cinco anos atrás ou mais, fotos utilitárias que parecem papel e uma lista de verificação antes de vender o telefone.
 
 ## Veja em ação
 
@@ -88,7 +93,7 @@ Com os limpadores mais conhecidos, com base nas descrições públicas deles (no
 
 ## Baixe o LUSTRUM
 
-Beta — versão 0.8.0. Instalação direta, sem conta de loja.
+Beta — versão 0.9.0. Instalação direta, sem conta de loja.
 
 1. Baixe o APK na última versão publicada.
 2. Permita a instalação desta fonte quando o Android perguntar.
@@ -100,8 +105,8 @@ JDK 21, Android SDK, Gradle 8.14+: execute `gradle assembleRelease` (`gradle tes
 
 ## Situação
 
-Beta. 25 testes unitários, 11 instrumentados em um emulador Android e um teste de fumaça da versão release minificada rodam no CI; ainda não testado em um telefone físico. As traduções são automáticas e não revisadas por nativos. As versões desde 0.4.0 compartilham a chave de assinatura: as atualizações instalam por cima (de 0.3.0 ou anteriores, desinstale uma vez).
+Beta. 36 testes unitários, 14 instrumentados em um emulador Android e um teste de fumaça da versão release minificada rodam no CI; ainda não testado em um telefone físico. As traduções são automáticas e não revisadas por nativos. As versões desde 0.4.0 compartilham a chave de assinatura: as atualizações instalam por cima (de 0.3.0 ou anteriores, desinstale uma vez).
 
 ---
 
-Publicado sob a licença Apache-2.0. © 2026 Alexandru-Ionuț Chiuță (Alexio)
+Publicado sob a licença MIT. © 2026 Alexandru-Ionuț Chiuță (Alexio)

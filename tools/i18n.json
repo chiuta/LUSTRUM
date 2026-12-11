@@ -83,6 +83,26 @@
    [
     "System-assisted cache trim",
     "Asks Android to free other apps' cached data by requesting storage. Results vary by device; there is no root-level magic. On rooted phones it also uses root to clear all caches."
+   ],
+   [
+    "Proof of copy",
+    "Delete only what provably exists elsewhere: compare SHA-256 with an SD card, a USB drive or a sha256sum list from your backup. A fingerprint file also lets two devices compare without any network."
+   ],
+   [
+    "Photo duel",
+    "Look-alike photos face each other two at a time; you tap the one to keep until a single winner is left in each group."
+   ],
+   [
+    "Storage journal",
+    "Every scan leaves a small local summary: which folders grew since last time and roughly when the storage will be full."
+   ],
+   [
+    "Trial quarantine & cleaning receipt",
+    "Deleted files can hide for 7 days before they even reach the trash. A hash-chained local log records everything LUSTRUM removed."
+   ],
+   [
+    "Recipes, ritual, hand-over",
+    "Cleaning rules as shareable plain text, a guided pass through photos five or more years old, paper-like utility photos, and a checklist before selling the phone."
    ]
   ],
   "p_title": "Private by construction",
@@ -123,7 +143,7 @@
    "Look inside other apps' Android/data folders. Android 11+ blocks this for every normal app; only root or Shizuku can. LUSTRUM uses root only for the cache trim and does not support Shizuku."
   ],
   "d_title": "Get LUSTRUM",
-  "d_sub": "Beta — version 0.8.0. Installs directly; no store account needed.",
+  "d_sub": "Beta — version 0.9.0. Installs directly; no store account needed.",
   "steps": [
    "Download the APK from the latest release.",
    "Allow installation from this source when Android asks.",
@@ -191,7 +211,7 @@
   "build_title": "Building",
   "build_text": "JDK 21, Android SDK, Gradle 8.14+: run `gradle assembleRelease` (`gradle testDebugUnitTest` runs the unit tests). The APK appears in `app/build/outputs/apk/release/`. The Build APK workflow tests, builds and publishes a release for every new version pushed to main. APKs are signed with a stable public key kept in the repository (`tools/lustrum-public.jks`), so updates install over each other; for your own distribution add your key as repository secrets (`LUSTRUM_KEYSTORE_B64`, `LUSTRUM_STORE_PASS`, `LUSTRUM_KEY_PASS`, `LUSTRUM_KEY_ALIAS`).",
   "status_title": "Status",
-  "status_text": "Beta. 25 unit tests, 11 instrumented tests on an Android emulator and a smoke test of the minified release build run in CI; not yet tested on a physical phone. Translations are machine-made and not reviewed by native speakers. Builds from 0.4.0 on share one signing key, so updates install over the old version (from 0.3.0 or earlier, uninstall once).",
+  "status_text": "Beta. 36 unit tests, 14 instrumented tests on an Android emulator and a smoke test of the minified release build run in CI; not yet tested on a physical phone. Translations are machine-made and not reviewed by native speakers. Builds from 0.4.0 on share one signing key, so updates install over the old version (from 0.3.0 or earlier, uninstall once).",
   "ver": "Version",
   "upd": "Last updated",
   "demo_title": "See it in action",
@@ -296,6 +316,26 @@
    [
     "Reducerea cache-ului, asistată de sistem",
     "Cere Android să elibereze datele din cache ale altor aplicații, solicitând spațiu. Rezultatul diferă între dispozitive; nu există magie la nivel de root. Pe telefoanele cu root folosește și root pentru a goli toate cache-urile."
+   ],
+   [
+    "Dovadă de copie",
+    "Șterge doar ce există dovedit în altă parte: compară SHA-256 cu un card SD, un stick USB sau o listă sha256sum din copia ta de siguranță. Un fișier-amprentă permite și compararea a două dispozitive fără rețea."
+   ],
+   [
+    "Duel de poze",
+    "Pozele asemănătoare stau față în față, două câte două; atingi pe cea de păstrat până rămâne o singură câștigătoare în fiecare grup."
+   ],
+   [
+    "Jurnalul spațiului",
+    "Fiecare scanare lasă un mic rezumat local: ce foldere au crescut de data trecută și cam când se umple spațiul."
+   ],
+   [
+    "Carantină de probă și chitanță de curățare",
+    "Fișierele șterse pot sta ascunse 7 zile înainte să ajungă măcar în coș. Un jurnal local înlănțuit prin hash consemnează tot ce a șters LUSTRUM."
+   ],
+   [
+    "Rețete, ritual, predare",
+    "Reguli de curățare ca text simplu partajabil, o trecere ghidată prin pozele de acum cinci ani sau mai vechi, poze utilitare care arată a hârtie și o listă de verificare înainte de vânzarea telefonului."
    ]
   ],
   "p_title": "Privat prin construcție",
@@ -336,7 +376,7 @@
    "Să se uite în folderele Android/data ale altor aplicații. Android 11+ blochează asta pentru orice aplicație obișnuită; doar root sau Shizuku pot. LUSTRUM folosește root doar pentru reducerea cache-ului și nu suportă Shizuku."
   ],
   "d_title": "Obține LUSTRUM",
-  "d_sub": "Beta — versiunea 0.8.0. Se instalează direct; nu ai nevoie de cont de magazin.",
+  "d_sub": "Beta — versiunea 0.9.0. Se instalează direct; nu ai nevoie de cont de magazin.",
   "steps": [
    "Descarcă APK-ul din ultima versiune publicată.",
    "Permite instalarea din această sursă când Android te întreabă.",
@@ -404,7 +444,7 @@
   "build_title": "Construire",
   "build_text": "JDK 21, Android SDK, Gradle 8.14+: rulează `gradle assembleRelease` (`gradle testDebugUnitTest` rulează testele unitare). APK-ul apare în `app/build/outputs/apk/release/`. Fluxul Build APK testează, compilează și publică o versiune pentru fiecare versiune nouă ajunsă pe main. APK-urile sunt semnate cu o cheie publică stabilă din repo (`tools/lustrum-public.jks`), deci actualizările se instalează peste versiunea veche; pentru distribuția ta adaugă propria cheie ca secrete de repo (`LUSTRUM_KEYSTORE_B64`, `LUSTRUM_STORE_PASS`, `LUSTRUM_KEY_PASS`, `LUSTRUM_KEY_ALIAS`).",
   "status_title": "Stare",
-  "status_text": "Beta. 25 de teste unitare, 11 teste instrumentate pe un emulator Android și un test de fum al versiunii release minificate rulează în CI; încă netestat pe un telefon fizic. Traducerile sunt automate și nerevizuite de vorbitori nativi. Versiunile de la 0.4.0 încoace au aceeași cheie de semnare, deci actualizările se instalează peste cea veche (de la 0.3.0 sau mai vechi, dezinstalează o dată).",
+  "status_text": "Beta. 36 de teste unitare, 14 teste instrumentate pe un emulator Android și un test de fum al versiunii release minificate rulează în CI; încă netestat pe un telefon fizic. Traducerile sunt automate și nerevizuite de vorbitori nativi. Versiunile de la 0.4.0 încoace au aceeași cheie de semnare, deci actualizările se instalează peste cea veche (de la 0.3.0 sau mai vechi, dezinstalează o dată).",
   "ver": "Versiune",
   "upd": "Ultima actualizare",
   "demo_title": "Vezi-l în acțiune",
@@ -509,6 +549,26 @@
    [
     "Réduction du cache assistée par le système",
     "Demande à Android de libérer le cache des autres applications en réclamant de l'espace. Le résultat varie selon l'appareil ; pas de magie root. Sur les téléphones rootés, il utilise aussi le root pour vider tous les caches."
+   ],
+   [
+    "Preuve de copie",
+    "Ne supprimez que ce qui existe de façon prouvée ailleurs : comparez les SHA-256 avec une carte SD, une clé USB ou une liste sha256sum de votre sauvegarde. Un fichier d'empreinte permet aussi de comparer deux appareils sans réseau."
+   ],
+   [
+    "Duel de photos",
+    "Les photos similaires s'affrontent deux par deux ; vous touchez celle à garder jusqu'à ce qu'il n'en reste qu'une par groupe."
+   ],
+   [
+    "Journal du stockage",
+    "Chaque analyse laisse un petit résumé local : quels dossiers ont grossi depuis la dernière fois et quand le stockage sera à peu près plein."
+   ],
+   [
+    "Quarantaine d'essai et reçu de nettoyage",
+    "Les fichiers supprimés peuvent rester cachés 7 jours avant même d'atteindre la corbeille. Un journal local chaîné par hachage consigne tout ce que LUSTRUM a supprimé."
+   ],
+   [
+    "Recettes, rituel, cession",
+    "Des règles de nettoyage en texte brut partageable, un parcours guidé des photos de cinq ans ou plus, les photos utilitaires qui ressemblent à du papier et une liste de contrôle avant de vendre le téléphone."
    ]
   ],
   "p_title": "Privé par construction",
@@ -549,7 +609,7 @@
    "Regarder dans les dossiers Android/data des autres applications. Android 11+ l'interdit à toute application ordinaire ; seuls root ou Shizuku le permettent. LUSTRUM n'utilise root que pour réduire le cache et ne gère pas Shizuku."
   ],
   "d_title": "Obtenir LUSTRUM",
-  "d_sub": "Bêta — version 0.8.0. Installation directe, sans compte de boutique.",
+  "d_sub": "Bêta — version 0.9.0. Installation directe, sans compte de boutique.",
   "steps": [
    "Téléchargez l'APK depuis la dernière version publiée.",
    "Autorisez l'installation depuis cette source lorsque Android le demande.",
@@ -617,7 +677,7 @@
   "build_title": "Compilation",
   "build_text": "JDK 21, SDK Android, Gradle 8.14+ : lancez `gradle assembleRelease` (`gradle testDebugUnitTest` exécute les tests unitaires). L'APK apparaît dans `app/build/outputs/apk/release/`. Le workflow Build APK teste, compile et publie une version pour chaque nouvelle version poussée sur main. Les APK sont signés avec une clé publique stable du dépôt (`tools/lustrum-public.jks`), donc les mises à jour s'installent par-dessus ; pour votre propre diffusion, ajoutez votre clé en secrets du dépôt (`LUSTRUM_KEYSTORE_B64`, `LUSTRUM_STORE_PASS`, `LUSTRUM_KEY_PASS`, `LUSTRUM_KEY_ALIAS`).",
   "status_title": "État",
-  "status_text": "Bêta. 25 tests unitaires, 11 tests instrumentés sur émulateur Android et un test de fumée de la version release minifiée tournent en CI ; pas encore testé sur un téléphone physique. Les traductions sont automatiques, non relues par des natifs. Les versions depuis 0.4.0 partagent une clé de signature : les mises à jour s'installent par-dessus (depuis 0.3.0 ou avant, désinstallez une fois).",
+  "status_text": "Bêta. 36 tests unitaires, 14 tests instrumentés sur émulateur Android et un test de fumée de la version release minifiée tournent en CI ; pas encore testé sur un téléphone physique. Les traductions sont automatiques, non relues par des natifs. Les versions depuis 0.4.0 partagent une clé de signature : les mises à jour s'installent par-dessus (depuis 0.3.0 ou avant, désinstallez une fois).",
   "ver": "Version",
   "upd": "Dernière mise à jour",
   "demo_title": "Voir en action",
@@ -722,6 +782,26 @@
    [
     "Riduzione della cache assistita dal sistema",
     "Chiede ad Android di liberare la cache delle altre app richiedendo spazio. Il risultato varia da dispositivo a dispositivo; nessuna magia da root. Sui telefoni con root usa anche il root per svuotare tutte le cache."
+   ],
+   [
+    "Prova di copia",
+    "Elimina solo ciò che esiste in modo dimostrato altrove: confronta gli SHA-256 con una scheda SD, una chiavetta USB o un elenco sha256sum del tuo backup. Un file di impronta permette anche di confrontare due dispositivi senza rete."
+   ],
+   [
+    "Duello di foto",
+    "Le foto simili si sfidano due alla volta; tocchi quella da tenere finché in ogni gruppo ne resta una sola."
+   ],
+   [
+    "Diario dello spazio",
+    "Ogni scansione lascia un piccolo riepilogo locale: quali cartelle sono cresciute dall'ultima volta e più o meno quando lo spazio sarà pieno."
+   ],
+   [
+    "Quarantena di prova e ricevuta di pulizia",
+    "I file eliminati possono restare nascosti 7 giorni prima ancora di arrivare al cestino. Un registro locale concatenato con hash annota tutto ciò che LUSTRUM ha rimosso."
+   ],
+   [
+    "Ricette, rituale, cessione",
+    "Regole di pulizia in testo semplice condivisibile, un percorso guidato tra le foto di cinque o più anni fa, le foto di servizio che sembrano carta e una lista di controllo prima di vendere il telefono."
    ]
   ],
   "p_title": "Privato per costruzione",
@@ -762,7 +842,7 @@
    "Guardare nelle cartelle Android/data delle altre app. Android 11+ lo vieta a ogni app normale; solo root o Shizuku possono. LUSTRUM usa il root solo per la riduzione della cache e non supporta Shizuku."
   ],
   "d_title": "Ottieni LUSTRUM",
-  "d_sub": "Beta — versione 0.8.0. Si installa direttamente, senza account di uno store.",
+  "d_sub": "Beta — versione 0.9.0. Si installa direttamente, senza account di uno store.",
   "steps": [
    "Scarica l'APK dall'ultima versione pubblicata.",
    "Consenti l'installazione da questa fonte quando Android lo chiede.",
@@ -830,7 +910,7 @@
   "build_title": "Compilazione",
   "build_text": "JDK 21, Android SDK, Gradle 8.14+: esegui `gradle assembleRelease` (`gradle testDebugUnitTest` esegue i test unitari). L'APK compare in `app/build/outputs/apk/release/`. Il workflow Build APK testa, compila e pubblica una release per ogni nuova versione su main. Gli APK sono firmati con una chiave pubblica stabile nel repository (`tools/lustrum-public.jks`), quindi gli aggiornamenti si installano sopra; per una tua distribuzione aggiungi la tua chiave come secret del repository (`LUSTRUM_KEYSTORE_B64`, `LUSTRUM_STORE_PASS`, `LUSTRUM_KEY_PASS`, `LUSTRUM_KEY_ALIAS`).",
   "status_title": "Stato",
-  "status_text": "Beta. 25 test unitari, 11 test strumentati su emulatore Android e uno smoke test della build release minificata girano in CI; non ancora provato su un telefono fisico. Le traduzioni sono automatiche e non riviste da madrelingua. Le versioni dalla 0.4.0 condividono la chiave di firma: gli aggiornamenti si installano sopra (da 0.3.0 o precedenti, disinstalla una volta).",
+  "status_text": "Beta. 36 test unitari, 14 test strumentati su emulatore Android e uno smoke test della build release minificata girano in CI; non ancora provato su un telefono fisico. Le traduzioni sono automatiche e non riviste da madrelingua. Le versioni dalla 0.4.0 condividono la chiave di firma: gli aggiornamenti si installano sopra (da 0.3.0 o precedenti, disinstalla una volta).",
   "ver": "Versione",
   "upd": "Ultimo aggiornamento",
   "demo_title": "Guardalo in azione",
@@ -935,6 +1015,26 @@
    [
     "Reducción de caché asistida por el sistema",
     "Pide a Android que libere la caché de otras apps solicitando espacio. El resultado varía según el dispositivo; sin magia de root. En teléfonos con root también usa root para vaciar todas las cachés."
+   ],
+   [
+    "Prueba de copia",
+    "Elimina solo lo que existe de forma demostrada en otro lugar: compara los SHA-256 con una tarjeta SD, una memoria USB o una lista sha256sum de tu copia de seguridad. Un archivo de huella permite además comparar dos dispositivos sin red."
+   ],
+   [
+    "Duelo de fotos",
+    "Las fotos parecidas se enfrentan de dos en dos; tocas la que quieres conservar hasta que queda una sola por grupo."
+   ],
+   [
+    "Diario del almacenamiento",
+    "Cada escaneo deja un pequeño resumen local: qué carpetas han crecido desde la última vez y cuándo se llenará más o menos el almacenamiento."
+   ],
+   [
+    "Cuarentena de prueba y recibo de limpieza",
+    "Los archivos eliminados pueden quedar ocultos 7 días antes incluso de llegar a la papelera. Un registro local encadenado por hash anota todo lo que LUSTRUM ha eliminado."
+   ],
+   [
+    "Recetas, ritual, entrega",
+    "Reglas de limpieza en texto plano compartible, un repaso guiado de las fotos de hace cinco años o más, fotos utilitarias que parecen papel y una lista de comprobación antes de vender el teléfono."
    ]
   ],
   "p_title": "Privado por diseño",
@@ -975,7 +1075,7 @@
    "Mirar dentro de las carpetas Android/data de otras apps. Android 11+ lo bloquea a toda app normal; solo root o Shizuku pueden. LUSTRUM usa root solo para reducir la caché y no admite Shizuku."
   ],
   "d_title": "Consigue LUSTRUM",
-  "d_sub": "Beta — versión 0.8.0. Se instala directamente, sin cuenta de tienda.",
+  "d_sub": "Beta — versión 0.9.0. Se instala directamente, sin cuenta de tienda.",
   "steps": [
    "Descarga el APK de la última versión publicada.",
    "Permite la instalación desde esta fuente cuando Android te lo pida.",
@@ -1043,7 +1143,7 @@
   "build_title": "Compilación",
   "build_text": "JDK 21, SDK de Android, Gradle 8.14+: ejecuta `gradle assembleRelease` (`gradle testDebugUnitTest` ejecuta las pruebas unitarias). El APK aparece en `app/build/outputs/apk/release/`. El flujo Build APK prueba, compila y publica una versión por cada versión nueva en main. Los APK se firman con una clave pública estable del repositorio (`tools/lustrum-public.jks`), así las actualizaciones se instalan encima; para tu propia distribución añade tu clave como secretos del repositorio (`LUSTRUM_KEYSTORE_B64`, `LUSTRUM_STORE_PASS`, `LUSTRUM_KEY_PASS`, `LUSTRUM_KEY_ALIAS`).",
   "status_title": "Estado",
-  "status_text": "Beta. 25 pruebas unitarias, 11 instrumentadas en un emulador Android y una prueba de humo de la versión release minificada se ejecutan en CI; aún no probado en un teléfono físico. Las traducciones son automáticas y no están revisadas por nativos. Las versiones desde 0.4.0 comparten clave de firma: las actualizaciones se instalan encima (desde 0.3.0 o anteriores, desinstala una vez).",
+  "status_text": "Beta. 36 pruebas unitarias, 14 instrumentadas en un emulador Android y una prueba de humo de la versión release minificada se ejecutan en CI; aún no probado en un teléfono físico. Las traducciones son automáticas y no están revisadas por nativos. Las versiones desde 0.4.0 comparten clave de firma: las actualizaciones se instalan encima (desde 0.3.0 o anteriores, desinstala una vez).",
   "ver": "Versión",
   "upd": "Última actualización",
   "demo_title": "Míralo en acción",
@@ -1148,6 +1248,26 @@
    [
     "Redução de cache assistida pelo sistema",
     "Pede ao Android que libere o cache de outros apps solicitando espaço. O resultado varia conforme o aparelho; sem mágica de root. Em telefones com root também usa root para limpar todos os caches."
+   ],
+   [
+    "Prova de cópia",
+    "Exclua apenas o que comprovadamente existe em outro lugar: compare os SHA-256 com um cartão SD, um pendrive ou uma lista sha256sum do seu backup. Um arquivo de impressão digital também permite comparar dois aparelhos sem rede."
+   ],
+   [
+    "Duelo de fotos",
+    "Fotos parecidas se enfrentam duas a duas; você toca na que quer manter até sobrar uma só em cada grupo."
+   ],
+   [
+    "Diário do armazenamento",
+    "Cada verificação deixa um pequeno resumo local: quais pastas cresceram desde a última vez e mais ou menos quando o armazenamento vai encher."
+   ],
+   [
+    "Quarentena de teste e recibo de limpeza",
+    "Arquivos excluídos podem ficar ocultos por 7 dias antes mesmo de chegar à lixeira. Um registro local encadeado por hash anota tudo o que o LUSTRUM removeu."
+   ],
+   [
+    "Receitas, ritual, entrega",
+    "Regras de limpeza em texto simples compartilhável, uma revisão guiada das fotos de cinco anos atrás ou mais, fotos utilitárias que parecem papel e uma lista de verificação antes de vender o telefone."
    ]
   ],
   "p_title": "Privado por construção",
@@ -1188,7 +1308,7 @@
    "Olhar dentro das pastas Android/data de outros apps. O Android 11+ bloqueia isso para qualquer app comum; só root ou Shizuku conseguem. O LUSTRUM usa root apenas para reduzir o cache e não suporta Shizuku."
   ],
   "d_title": "Baixe o LUSTRUM",
-  "d_sub": "Beta — versão 0.8.0. Instalação direta, sem conta de loja.",
+  "d_sub": "Beta — versão 0.9.0. Instalação direta, sem conta de loja.",
   "steps": [
    "Baixe o APK na última versão publicada.",
    "Permita a instalação desta fonte quando o Android perguntar.",
@@ -1256,7 +1376,7 @@
   "build_title": "Compilação",
   "build_text": "JDK 21, Android SDK, Gradle 8.14+: execute `gradle assembleRelease` (`gradle testDebugUnitTest` roda os testes unitários). O APK aparece em `app/build/outputs/apk/release/`. O workflow Build APK testa, compila e publica uma versão a cada nova versão enviada para main. Os APKs são assinados com uma chave pública estável do repositório (`tools/lustrum-public.jks`), então as atualizações se instalam por cima; para sua própria distribuição, adicione sua chave como segredos do repositório (`LUSTRUM_KEYSTORE_B64`, `LUSTRUM_STORE_PASS`, `LUSTRUM_KEY_PASS`, `LUSTRUM_KEY_ALIAS`).",
   "status_title": "Situação",
-  "status_text": "Beta. 25 testes unitários, 11 instrumentados em um emulador Android e um teste de fumaça da versão release minificada rodam no CI; ainda não testado em um telefone físico. As traduções são automáticas e não revisadas por nativos. As versões desde 0.4.0 compartilham a chave de assinatura: as atualizações instalam por cima (de 0.3.0 ou anteriores, desinstale uma vez).",
+  "status_text": "Beta. 36 testes unitários, 14 instrumentados em um emulador Android e um teste de fumaça da versão release minificada rodam no CI; ainda não testado em um telefone físico. As traduções são automáticas e não revisadas por nativos. As versões desde 0.4.0 compartilham a chave de assinatura: as atualizações instalam por cima (de 0.3.0 ou anteriores, desinstale uma vez).",
   "ver": "Versão",
   "upd": "Última atualização",
   "demo_title": "Veja em ação",
@@ -1361,6 +1481,26 @@
    [
     "Systemgestützte Cache-Verkleinerung",
     "Bittet Android, den Cache anderer Apps durch Speicheranforderung zu leeren. Das Ergebnis hängt vom Gerät ab; keine Root-Magie. Auf gerooteten Telefonen nutzt es zusätzlich Root, um alle Caches zu leeren."
+   ],
+   [
+    "Kopiernachweis",
+    "Löschen Sie nur, was nachweislich woanders existiert: SHA-256-Vergleich mit einer SD-Karte, einem USB-Stick oder einer sha256sum-Liste Ihres Backups. Eine Fingerabdruck-Datei erlaubt auch den Vergleich zweier Geräte ganz ohne Netzwerk."
+   ],
+   [
+    "Foto-Duell",
+    "Ähnliche Fotos treten paarweise gegeneinander an; Sie tippen auf das, das bleiben soll, bis pro Gruppe ein Sieger übrig ist."
+   ],
+   [
+    "Speicher-Tagebuch",
+    "Jeder Scan hinterlässt eine kleine lokale Zusammenfassung: welche Ordner seit dem letzten Mal gewachsen sind und wann der Speicher ungefähr voll ist."
+   ],
+   [
+    "Probe-Quarantäne & Aufräumbeleg",
+    "Gelöschte Dateien können 7 Tage versteckt bleiben, bevor sie überhaupt im Papierkorb landen. Ein per Hash verkettetes lokales Protokoll hält alles fest, was LUSTRUM entfernt hat."
+   ],
+   [
+    "Rezepte, Ritual, Weitergabe",
+    "Aufräumregeln als teilbarer reiner Text, ein geführter Durchgang durch Fotos, die fünf Jahre oder älter sind, papierähnliche Gebrauchsfotos und eine Checkliste vor dem Verkauf des Telefons."
    ]
   ],
   "p_title": "Privat von Grund auf",
@@ -1401,7 +1541,7 @@
    "In die Android/data-Ordner anderer Apps schauen. Android 11+ sperrt das für jede normale App; nur Root oder Shizuku können es. LUSTRUM nutzt Root nur für die Cache-Verkleinerung und unterstützt Shizuku nicht."
   ],
   "d_title": "LUSTRUM holen",
-  "d_sub": "Beta — Version 0.8.0. Direkte Installation, ohne Store-Konto.",
+  "d_sub": "Beta — Version 0.9.0. Direkte Installation, ohne Store-Konto.",
   "steps": [
    "Laden Sie die APK aus der neuesten veröffentlichten Version herunter.",
    "Erlauben Sie die Installation aus dieser Quelle, wenn Android fragt.",
@@ -1469,7 +1609,7 @@
   "build_title": "Bauen",
   "build_text": "JDK 21, Android SDK, Gradle 8.14+: `gradle assembleRelease` ausführen (`gradle testDebugUnitTest` startet die Unit-Tests). Die APK liegt in `app/build/outputs/apk/release/`. Der Workflow Build APK testet, baut und veröffentlicht für jede neue Version auf main ein Release. APKs werden mit einem stabilen öffentlichen Schlüssel aus dem Repository signiert (`tools/lustrum-public.jks`), Updates lassen sich also drüber installieren; für eigene Verteilung den eigenen Schlüssel als Repository-Secrets hinterlegen (`LUSTRUM_KEYSTORE_B64`, `LUSTRUM_STORE_PASS`, `LUSTRUM_KEY_PASS`, `LUSTRUM_KEY_ALIAS`).",
   "status_title": "Stand",
-  "status_text": "Beta. 25 Unit-Tests, 11 instrumentierte Tests auf einem Android-Emulator und ein Smoke-Test des minifizierten Release-Builds laufen in der CI; noch nicht auf einem echten Telefon getestet. Die Übersetzungen sind maschinell und nicht von Muttersprachlern geprüft. Builds ab 0.4.0 teilen einen Signaturschlüssel, Updates werden also über die alte Version installiert (ab 0.3.0 oder früher einmal deinstallieren).",
+  "status_text": "Beta. 36 Unit-Tests, 14 instrumentierte Tests auf einem Android-Emulator und ein Smoke-Test des minifizierten Release-Builds laufen in der CI; noch nicht auf einem echten Telefon getestet. Die Übersetzungen sind maschinell und nicht von Muttersprachlern geprüft. Builds ab 0.4.0 teilen einen Signaturschlüssel, Updates werden also über die alte Version installiert (ab 0.3.0 oder früher einmal deinstallieren).",
   "ver": "Version",
   "upd": "Zuletzt aktualisiert",
   "demo_title": "In Aktion sehen",
@@ -1574,6 +1714,26 @@
    [
     "Rendszer által segített gyorsítótár-csökkentés",
     "Az Androidot kéri, hogy tárhely igénylésével szabadítsa fel más alkalmazások gyorsítótárát. Az eredmény eszközfüggő; root-varázslat nincs. Rootolt telefonokon rootot is használ az összes gyorsítótár törléséhez."
+   ],
+   [
+    "Másolat igazolása",
+    "Csak azt töröld, ami igazoltan megvan máshol: SHA-256 összevetés SD-kártyával, USB-meghajtóval vagy a mentésedből készült sha256sum listával. Egy ujjlenyomatfájllal két eszköz hálózat nélkül is összevethető."
+   ],
+   [
+    "Fotópárbaj",
+    "A hasonló fotók párosával mérkőznek; arra koppintasz, amelyik maradjon, míg csoportonként egyetlen győztes marad."
+   ],
+   [
+    "Tárhelynapló",
+    "Minden vizsgálat kis helyi összegzést hagy: mely mappák nőttek a legutóbbi óta, és nagyjából mikor telik meg a tárhely."
+   ],
+   [
+    "Próbakarantén és tisztítási nyugta",
+    "A törölt fájlok 7 napig rejtve maradhatnak, mielőtt egyáltalán a kukába kerülnének. Egy hash-lánccal védett helyi napló rögzít mindent, amit a LUSTRUM eltávolított."
+   ],
+   [
+    "Receptek, rituálé, átadás",
+    "Megosztható, egyszerű szöveges tisztítási szabályok, vezetett áttekintés az öt évnél régebbi fotókon, papírnak látszó segédfotók és ellenőrzőlista a telefon eladása előtt."
    ]
   ],
   "p_title": "Magánszféra-barát felépítés",
@@ -1614,7 +1774,7 @@
    "Más alkalmazások Android/data mappáiba nézni. Az Android 11+ ezt minden átlagos alkalmazásnak tiltja; csak root vagy Shizuku képes rá. A LUSTRUM a rootot csak a gyorsítótár-csökkentéshez használja, a Shizukut nem támogatja."
   ],
   "d_title": "Szerezd meg a LUSTRUM-ot",
-  "d_sub": "Béta — 0.8.0 verzió. Közvetlenül telepíthető, áruházi fiók nélkül.",
+  "d_sub": "Béta — 0.9.0 verzió. Közvetlenül telepíthető, áruházi fiók nélkül.",
   "steps": [
    "Töltsd le az APK-t a legújabb kiadásból.",
    "Engedélyezd a telepítést erről a forrásról, amikor az Android rákérdez.",
@@ -1682,7 +1842,7 @@
   "build_title": "Fordítás",
   "build_text": "JDK 21, Android SDK, Gradle 8.14+: futtasd a `gradle assembleRelease` parancsot (a `gradle testDebugUnitTest` az egységteszteket futtatja). Az APK az `app/build/outputs/apk/release/` mappában jelenik meg. A Build APK munkafolyamat teszteli, lefordítja és kiadásként közzéteszi a main ágra érkező minden új verziót. Az APK-kat a tárolóban lévő stabil, nyilvános kulccsal írjuk alá (`tools/lustrum-public.jks`), így a frissítések a régi verzió fölé települnek; saját terjesztéshez add meg a saját kulcsodat tárolótitokként (`LUSTRUM_KEYSTORE_B64`, `LUSTRUM_STORE_PASS`, `LUSTRUM_KEY_PASS`, `LUSTRUM_KEY_ALIAS`).",
   "status_title": "Állapot",
-  "status_text": "Béta. 25 egységteszt, 11 műszerezett teszt Android-emulátoron és a minifikált release build füsttesztje fut a CI-ben; fizikai telefonon még nem tesztelve. A fordítások gépiek, anyanyelvi beszélők nem ellenőrizték. A 0.4.0-tól kezdve a buildek közös aláírókulcsot használnak, így a frissítés a régire települ (0.3.0 vagy korábbi esetén egyszer távolítsd el).",
+  "status_text": "Béta. 36 egységteszt, 14 műszerezett teszt Android-emulátoron és a minifikált release build füsttesztje fut a CI-ben; fizikai telefonon még nem tesztelve. A fordítások gépiek, anyanyelvi beszélők nem ellenőrizték. A 0.4.0-tól kezdve a buildek közös aláírókulcsot használnak, így a frissítés a régire települ (0.3.0 vagy korábbi esetén egyszer távolítsd el).",
   "ver": "Verzió",
   "upd": "Utolsó frissítés",
   "demo_title": "Működés közben",

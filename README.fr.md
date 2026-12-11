@@ -6,7 +6,7 @@
 
 LUSTRUM repère fichiers inutiles, doublons, photos similaires et restes d'applications, et ne les supprime qu'avec votre accord. Il n'a pas la permission INTERNET : il ne peut physiquement rien envoyer.
 
-**Version: 0.8.0 · Dernière mise à jour: 2026-11-26**
+**Version: 0.9.0 · Dernière mise à jour: 2026-12-11**
 
 [lustrum.chiuta.ro/](https://lustrum.chiuta.ro/)
 
@@ -27,6 +27,11 @@ LUSTRUM repère fichiers inutiles, doublons, photos similaires et restes d'appli
 - **Nettoyage programmé** — Chaque semaine ou chaque mois, en arrière-plan, batterie suffisante : une notification, ou le nettoyage automatique des seuls fichiers inutiles évidents de plus de 24 h. Les fichiers nettoyés vont toujours d'abord dans la corbeille LUSTRUM de 30 jours.
 - **Meilleure photo et vidéos similaires** — Dans chaque groupe de photos similaires, la copie la plus nette est proposée en premier. Les vidéos similaires sont repérées par une image du milieu et une durée presque identique.
 - **Réduction du cache assistée par le système** — Demande à Android de libérer le cache des autres applications en réclamant de l'espace. Le résultat varie selon l'appareil ; pas de magie root. Sur les téléphones rootés, il utilise aussi le root pour vider tous les caches.
+- **Preuve de copie** — Ne supprimez que ce qui existe de façon prouvée ailleurs : comparez les SHA-256 avec une carte SD, une clé USB ou une liste sha256sum de votre sauvegarde. Un fichier d'empreinte permet aussi de comparer deux appareils sans réseau.
+- **Duel de photos** — Les photos similaires s'affrontent deux par deux ; vous touchez celle à garder jusqu'à ce qu'il n'en reste qu'une par groupe.
+- **Journal du stockage** — Chaque analyse laisse un petit résumé local : quels dossiers ont grossi depuis la dernière fois et quand le stockage sera à peu près plein.
+- **Quarantaine d'essai et reçu de nettoyage** — Les fichiers supprimés peuvent rester cachés 7 jours avant même d'atteindre la corbeille. Un journal local chaîné par hachage consigne tout ce que LUSTRUM a supprimé.
+- **Recettes, rituel, cession** — Des règles de nettoyage en texte brut partageable, un parcours guidé des photos de cinq ans ou plus, les photos utilitaires qui ressemblent à du papier et une liste de contrôle avant de vendre le téléphone.
 
 ## Voir en action
 
@@ -88,7 +93,7 @@ Face aux nettoyeurs les plus connus, d'après leurs descriptions publiques (nove
 
 ## Obtenir LUSTRUM
 
-Bêta — version 0.8.0. Installation directe, sans compte de boutique.
+Bêta — version 0.9.0. Installation directe, sans compte de boutique.
 
 1. Téléchargez l'APK depuis la dernière version publiée.
 2. Autorisez l'installation depuis cette source lorsque Android le demande.
@@ -100,7 +105,7 @@ JDK 21, SDK Android, Gradle 8.14+ : lancez `gradle assembleRelease` (`gradle tes
 
 ## État
 
-Bêta. 25 tests unitaires, 11 tests instrumentés sur émulateur Android et un test de fumée de la version release minifiée tournent en CI ; pas encore testé sur un téléphone physique. Les traductions sont automatiques, non relues par des natifs. Les versions depuis 0.4.0 partagent une clé de signature : les mises à jour s'installent par-dessus (depuis 0.3.0 ou avant, désinstallez une fois).
+Bêta. 36 tests unitaires, 14 tests instrumentés sur émulateur Android et un test de fumée de la version release minifiée tournent en CI ; pas encore testé sur un téléphone physique. Les traductions sont automatiques, non relues par des natifs. Les versions depuis 0.4.0 partagent une clé de signature : les mises à jour s'installent par-dessus (depuis 0.3.0 ou avant, désinstallez une fois).
 
 ---
 

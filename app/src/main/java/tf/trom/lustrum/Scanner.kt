@@ -66,7 +66,7 @@ object Scanner {
         val out = ArrayList<Item>()
         root.walkTopDown()
             .maxDepth(12)
-            .onEnter { !(it.parentFile == root && (it.name == "Android" || it.name == Trash.DIR)) }
+            .onEnter { !(it.parentFile == root && (it.name == "Android" || it.name == Trash.DIR || it.name == Quarantine.DIR)) }
             .forEach { f ->
                 if (f.isFile) {
                     val len = f.length()
@@ -109,7 +109,7 @@ object Scanner {
         val out = ArrayList<Item>()
         root.walkTopDown()
             .maxDepth(12)
-            .onEnter { !(it.parentFile == root && it.name == "Android") }
+            .onEnter { !(it.parentFile == root && (it.name == "Android" || it.name == Trash.DIR || it.name == Quarantine.DIR)) }
             .forEach { d ->
                 if (d.isDirectory && d != root &&
                     !(d.parentFile == root && d.name in STD_DIRS) &&

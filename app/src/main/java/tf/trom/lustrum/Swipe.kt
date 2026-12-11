@@ -52,6 +52,11 @@ fun SwipeScreen(vm: LustrumVm, a: Actions) {
             Button(onClick = vm::startSwipe, enabled = vm.scanned, modifier = Modifier.fillMaxWidth()) {
                 Text(if (vm.scanned) stringResource(R.string.swipe_start) else stringResource(R.string.scan_first))
             }
+            if (vm.scanned && vm.savedSwipe >= 0) {
+                OutlinedButton(onClick = vm::resumeSwipe, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.swipe_resume, vm.savedSwipe))
+                }
+            }
             return@Column
         }
         Text(
@@ -97,11 +102,16 @@ fun SwipeScreen(vm: LustrumVm, a: Actions) {
             OutlinedButton(onClick = { vm.swipe(true) }, enabled = item != null, modifier = Modifier.weight(1f)) {
                 Text("🗑 " + stringResource(R.string.delete))
             }
+            OutlinedButton(onClick = { vm.swipe(false) }, enabled = item != null, modifier = Modifier.weight(1f)) {
+                Text("✓ " + stringResource(R.string.swipe_keep))
+            }
+        }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = vm::swipeUndo, enabled = idx > 0, modifier = Modifier.weight(1f)) {
                 Text(stringResource(R.string.swipe_undo))
             }
-            OutlinedButton(onClick = { vm.swipe(false) }, enabled = item != null, modifier = Modifier.weight(1f)) {
-                Text("✓ " + stringResource(R.string.swipe_keep))
+            OutlinedButton(onClick = vm::swipeSkip, enabled = item != null, modifier = Modifier.weight(1f)) {
+                Text(stringResource(R.string.swipe_skip))
             }
         }
         Button(

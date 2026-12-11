@@ -147,4 +147,35 @@ class DeviceTest {
         assertEquals("grupuri: $g", 1, g.size)
         assertEquals(2, g[0].size)
     }
+
+    @Test fun quarantineHidesFromScannerAndRestores() {
+        val f = File(dir, "maybe.txt").apply { writeText("keep?") }
+        assertEquals(1, Quarantine.move(listOf(item(f, Category.DOCUMENTE))).size)
+        assertFalse(f.exists())
+        assertFalse(Scanner.scanFs { }.any { it.name == "maybe.txt" })
+        assertEquals(1, Quarantine.restoreAll().size)
+        assertEquals("keep?", f.readText())
+    }
+
+    @Test fun utilityScanTellsPaperFromNoise() {
+        val paper = File(dir, "receipt.jpg").also {
+            val b = Bitmap.createBitmap(600, 800, Bitmap.Config.ARGB_8888).apply { eraseColor(0xFFF4F4F4.toInt()) }
+            val c = android.graphics.Canvas(b)
+            val p = android.graphics.Paint().apply { color = 0xFF202020.toInt() }
+            for (y in 40 until 760 step 28) for (x in 40 until 560 step 22) c.drawRect(x.toFloat(), y.toFloat(), x + 12f, y + 10f, p)
+            it.outputStream().use { o -> b.compress(Bitmap.CompressFormat.JPEG, 92, o) }
+        }
+        val noise = File(dir, "noise.jpg").also { noiseJpeg(it, 600) }
+        assertEquals(true, UtilityScan.analyze(ctx, item(paper, Category.IMAGINI)))
+        assertEquals(false, UtilityScan.analyze(ctx, item(noise, Category.IMAGINI)))
+    }
+
+    @Test fun fingerprintHashMatchesAcrossCopies() {
+        val a = File(dir, "orig.bin").apply { writeBytes(ByteArray(70_000) { (it % 251).toByte() }) }
+        val b = File(dir, "copy.bin").apply { writeBytes(a.readBytes()) }
+        val h = Proof.sha256(a)
+        assertNotNull(h)
+        assertEquals(h, Proof.sha256(b))
+        assertTrue(h!! in Proof.parseManifest(Proof.line(h, "x/copy.bin")))
+    }
 }
