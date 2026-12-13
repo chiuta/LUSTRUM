@@ -17,15 +17,24 @@ android {
         versionName = "0.9.1"
     }
 
-    // Semnare stabilă: actualizările se instalează peste versiunea veche doar dacă cheia rămâne aceeași.
-    // Cheia proprie se poate da prin variabilele LUSTRUM_KEYSTORE (cale), LUSTRUM_STORE_PASS, LUSTRUM_KEY_PASS,
-    // LUSTRUM_KEY_ALIAS; altfel se folosește tools/lustrum-public.jks (cheie publică, doar pentru sideload).
+    // Semnare release: DOAR din variabile de mediu (LUSTRUM_KEYSTORE, LUSTRUM_STORE_PASS, LUSTRUM_KEY_PASS, LUSTRUM_KEY_ALIAS).
+    // Fără ele, build-ul se semnează cu cheia debug Android și iese ca "lustrum-test-INSECURE.apk":
+    // nu se instalează peste o versiune publicată și nu se distribuie. Nicio cheie nu este păstrată în repo.
+    val ksPath: String? = System.getenv("LUSTRUM_KEYSTORE")
+    val ksStorePass: String? = System.getenv("LUSTRUM_STORE_PASS")
+    val ksKeyPass: String? = System.getenv("LUSTRUM_KEY_PASS")
+    val ksAlias: String? = System.getenv("LUSTRUM_KEY_ALIAS")
+    val hasReleaseKey = !ksPath.isNullOrBlank() && file(ksPath).isFile &&
+        !ksStorePass.isNullOrEmpty() && !ksKeyPass.isNullOrEmpty() && !ksAlias.isNullOrBlank()
+
     signingConfigs {
-        create("lustrum") {
-            storeFile = file(System.getenv("LUSTRUM_KEYSTORE") ?: "../tools/lustrum-public.jks")
-            storePassword = System.getenv("LUSTRUM_STORE_PASS") ?: "lustrum-public"
-            keyAlias = System.getenv("LUSTRUM_KEY_ALIAS") ?: "lustrum"
-            keyPassword = System.getenv("LUSTRUM_KEY_PASS") ?: "lustrum-public"
+        if (hasReleaseKey) {
+            create("release") {
+                storeFile = file(ksPath!!)
+                storePassword = ksStorePass
+                keyAlias = ksAlias
+                keyPassword = ksKeyPass
+            }
         }
     }
 
@@ -36,7 +45,18 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = signingConfigs.getByName("lustrum")
+            signingConfig = if (hasReleaseKey) signingConfigs.getByName("release") else signingConfigs.getByName("debug")
+        }
+    }
+
+    if (!hasReleaseKey) {
+        applicationVariants.all {
+            if (buildType.name == "release") {
+                outputs.all {
+                    (this as com.android.build.gradle.internal.api.BaseVariantOutputImpl).outputFileName =
+                        "lustrum-test-INSECURE.apk"
+                }
+            }
         }
     }
 

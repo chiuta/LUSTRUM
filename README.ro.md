@@ -102,7 +102,17 @@ Beta — versiunea 0.9.1. Se instalează direct; nu ai nevoie de cont de magazin
 
 ## Construire
 
-JDK 21, Android SDK, Gradle 8.14+: rulează `gradle assembleRelease` (`gradle testDebugUnitTest` rulează testele unitare). APK-ul apare în `app/build/outputs/apk/release/`. Fluxul Build APK testează, compilează și publică o versiune pentru fiecare versiune nouă ajunsă pe main. APK-urile sunt semnate cu o cheie publică stabilă din repo (`tools/lustrum-public.jks`), deci actualizările se instalează peste versiunea veche; pentru distribuția ta adaugă propria cheie ca secrete de repo (`LUSTRUM_KEYSTORE_B64`, `LUSTRUM_STORE_PASS`, `LUSTRUM_KEY_PASS`, `LUSTRUM_KEY_ALIAS`).
+JDK 21, Android SDK, Gradle 8.14+: rulează `gradle assembleRelease` (`gradle testDebugUnitTest` rulează testele unitare). APK-ul apare în `app/build/outputs/apk/release/`. Fluxul Build APK testează, compilează și publică o versiune pentru fiecare versiune nouă ajunsă pe main. APK-urile de release sunt semnate doar cu cheia privată a mentenanței (păstrată în secretele repo-ului, niciodată în repo); un build fără ea este un build de test nesigur (`lustrum-test-INSECURE.apk`). Versiunile semnate înainte cu vechea cheie publică se dezinstalează o dată.
+
+## Semnarea APK-ului Android
+
+APK-urile de release se semnează **doar** cu o cheie privată, citită din variabile de mediu (`LUSTRUM_KEYSTORE`, `LUSTRUM_STORE_PASS`, `LUSTRUM_KEY_PASS`, `LUSTRUM_KEY_ALIAS`). Fără ele, build-ul se semnează cu cheia debug Android și se numește `lustrum-test-INSECURE.apk`: nu îl distribui. În repo nu se păstrează nicio cheie.
+
+1. Generează cheia o singură dată și păstrează-o, cu parolele, în siguranță, în afara repo-ului: `keytool -genkeypair -v -keystore lustrum.jks -alias lustrum -keyalg RSA -keysize 4096 -validity 10000`
+2. Adaugă secretele repo-ului (Settings, Secrets and variables, Actions): `ANDROID_KEYSTORE_B64` (rezultatul `base64 -w0 lustrum.jks`), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`. Un tag `v*` fără ele eșuează.
+3. Publică amprenta SHA-256 a certificatului (apare în sumarul jobului, din `apksigner verify --print-certs`), ca oricine să verifice APK-ul.
+
+APK-urile semnate înainte cu vechea cheie publică (acum scoasă) trebuie dezinstalate și reinstalate o dată.
 
 ## Stare
 
