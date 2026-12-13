@@ -810,6 +810,8 @@ th.me,td.me{background:color-mix(in srgb,var(--a) 14%,transparent)}
 th.me{color:var(--a);font-weight:800}
 tr:last-child td{border-bottom:0}
 .y{color:var(--ok);font-weight:800}.p{color:var(--warn);font-weight:800}.n{color:var(--bad);font-weight:800}.x{color:var(--mut)}
+.skip{position:absolute;left:8px;top:-60px;z-index:100;background:#fff;color:#000;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none;border:2px solid #00796B}
+.skip:focus{top:8px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .legend{color:var(--mut);font-size:.85rem;margin-top:.8rem}
 .not{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
@@ -854,6 +856,7 @@ html.hc #panel{background:#000}
 </style>
 </head>
 <body>
+<a class="skip" id="skip" href="#top"></a>
 <div class="bg" aria-hidden="true"></div>
 
 <header class="nav"><div class="wrap in">
@@ -865,7 +868,7 @@ html.hc #panel{background:#000}
   <select class="lang" id="lang" aria-label="Language"></select>
 </div></header>
 
-<main id="top">
+<main id="top" tabindex="-1">
 <section class="hero"><div class="wrap grid">
   <div>
     <span class="badge reveal"><i></i><span data-k="badge"></span></span>
@@ -1025,6 +1028,7 @@ function render(l){
   $("#m_clr").textContent = t.mock[2];
   $("#m_fr").textContent = t.mock[3];
   $("#mcats").innerHTML = t.cats.map((c,i) => `<div class="cat"><span>${esc(c)}</span><i data-w="${CATW[i]}"></i></div>`).join("");
+  $("#skip").textContent = t.skip || t.scroll;
   $("#up").setAttribute("aria-label", t.scroll);
   $("#zin").setAttribute("aria-label", t.zoom[0]); $("#zin").title = t.zoom[0];
   $("#zout").setAttribute("aria-label", t.zoom[1]); $("#zout").title = t.zoom[1];
@@ -1106,9 +1110,9 @@ $$("#panel input[data-f]").forEach(i => i.onchange = () => { S[i.dataset.f] = i.
 $("#areset").onclick = () => { Object.assign(S, {z:1,hc:0,rf:0,sp:0,nm:0,ul:0}); applyA(); };
 const panel = $("#panel"), aa = $("#aa");
 function tp(on){ panel.classList.toggle("on", on); aa.setAttribute("aria-expanded", String(on)); }
-aa.onclick = () => tp(!panel.classList.contains("on"));
+aa.onclick = () => { tp(!panel.classList.contains("on")); if (panel.classList.contains("on")) { const f = panel.querySelector("input,button"); if (f) f.focus(); } };
 $("#aclose").onclick = () => { tp(false); aa.focus(); };
-document.addEventListener("keydown", e => { if (e.key === "Escape") tp(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && panel.classList.contains("on")) { const had = panel.contains(document.activeElement); tp(false); if (had) aa.focus(); } });
 
 /* scroll-up arrow */
 addEventListener("scroll", () => $("#up").classList.toggle("on", scrollY > 500), {passive:true});

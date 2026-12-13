@@ -186,6 +186,7 @@
    "Close"
   ],
   "scroll": "Back to top",
+  "skip": "Skip to content",
   "zoom": [
    "Zoom in",
    "Zoom out",
@@ -420,6 +421,7 @@
    "Închide"
   ],
   "scroll": "Sus",
+  "skip": "Sari la conținut",
   "zoom": [
    "Mărește",
    "Micșorează",
@@ -654,6 +656,7 @@
    "Fermer"
   ],
   "scroll": "Haut de page",
+  "skip": "Aller au contenu",
   "zoom": [
    "Agrandir",
    "Réduire",
@@ -888,6 +891,7 @@
    "Chiudi"
   ],
   "scroll": "Torna su",
+  "skip": "Vai al contenuto",
   "zoom": [
    "Ingrandisci",
    "Riduci",
@@ -1122,6 +1126,7 @@
    "Cerrar"
   ],
   "scroll": "Volver arriba",
+  "skip": "Saltar al contenido",
   "zoom": [
    "Acercar",
    "Alejar",
@@ -1356,6 +1361,7 @@
    "Fechar"
   ],
   "scroll": "Voltar ao topo",
+  "skip": "Saltar para o conteúdo",
   "zoom": [
    "Ampliar",
    "Reduzir",
@@ -1590,6 +1596,7 @@
    "Schließen"
   ],
   "scroll": "Nach oben",
+  "skip": "Zum Inhalt springen",
   "zoom": [
    "Vergrößern",
    "Verkleinern",
@@ -1824,6 +1831,7 @@
    "Bezárás"
   ],
   "scroll": "Vissza a tetejére",
+  "skip": "Ugrás a tartalomhoz",
   "zoom": [
    "Nagyítás",
    "Kicsinyítés",
