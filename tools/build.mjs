@@ -3,6 +3,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..");
@@ -20,6 +21,10 @@ let html = readFileSync(join(here, "template.html"), "utf8")
   .replace("<!--HREFLANG-->", hreflang)
   .replaceAll("__VERSION__", VERSION)
   .replace('"__I18N__"', () => json);
+// CSP: every inline script is allowed only by its SHA-256 hash.
+const hashes = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map(m => `'sha256-${createHash("sha256").update(m[1]).digest("base64")}'`).join(" ");
+const csp = `default-src 'none'; script-src ${hashes}; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'`;
+html = html.replace(/<meta charset=[^>]*>/i, m => `${m}\n<meta http-equiv="Content-Security-Policy" content="${csp}">`);
 writeFileSync(join(root, "index.html"), html);
 
 // ── documentație ──
