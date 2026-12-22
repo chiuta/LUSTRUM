@@ -63,6 +63,7 @@ for (const c of ORDER) {
   out.push("", `## ${t.build_title}`, "", t.build_text, "");
   out.push(`## ${t.status_title}`, "", t.status_text, "");
   out.push("---", "", `${t.lic} © 2026 Alexandru-Ionuț Chiuță (Alexio)`, "");
+  if (c === "en") out.push("## Quality and security", "", "Vulnerability reporting: [SECURITY.md](SECURITY.md) (alexio@trom.tf). Dependency updates: Dependabot (Gradle, GitHub Actions). Builds run in `.github/workflows/build.yml`; the Gradle build was not run locally in this pass.", "");
   writeFileSync(join(root, file), out.join("\n"));
 }
 console.log("OK: index.html +", ORDER.length, "README files, date", DATE);
