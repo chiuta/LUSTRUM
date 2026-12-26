@@ -6,7 +6,7 @@
 
 LUSTRUM encuentra archivos basura, duplicados, fotos parecidas y restos de aplicaciones, y los elimina solo con tu permiso. No tiene el permiso INTERNET, así que no puede enviar nada a ningún sitio.
 
-**Versión: 0.9.1 · Última actualización: 2026-12-11**
+**Versión: 0.9.1 · Última actualización: 2026-12-26**
 
 [lustrum.chiuta.ro/](https://lustrum.chiuta.ro/)
 
@@ -56,6 +56,7 @@ La mayoría de los limpiadores viven de anuncios y datos. LUSTRUM está hecho al
 - Cada borrado se confirma; en los archivos multimedia lo hace el cuadro de diálogo del propio Android.
 - Comprobaciones de seguridad integradas: las Motion Photos y las fotos HDR nunca se recomprimen, los archivos modificados en las últimas 24 horas nunca se consideran basura y no se puede borrar nada fuera del almacenamiento compartido.
 - La limpieza programada actúa solo sobre basura evidente de más de 24 horas y la mueve siempre primero a la papelera LUSTRUM, nunca directa a la eliminación.
+- «Buscar una versión nueva» abre en el navegador la página de versiones en github.com, solo cuando tocas el botón: una dirección fija, sin nada de tu teléfono; GitHub ve tu dirección IP.
 
 ## Cómo se compara
 

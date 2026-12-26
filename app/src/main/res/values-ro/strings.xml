@@ -26,6 +26,9 @@
     <string name="perm_grant">Acordă</string>
     <string name="perm_settings">Setări</string>
     <string name="no_internet">Aplicația nu are permisiunea INTERNET: nimic nu pleacă de pe telefon.</string>
+    <string name="update_btn">Caută versiune nouă</string>
+    <string name="update_note">Deschide în browser pagina de lansări de pe github.com; GitHub îți va vedea adresa IP. LUSTRUM nu are permisiunea INTERNET și nu trimite nimic.</string>
+    <string name="update_fail">Nu s-a putut deschide browserul. Vezi github.com/chiuta/LUSTRUM/releases</string>
     <string name="clear_own_cache">Golește cache-ul propriu</string>
     <string name="del_bar">Șterge selectate (%1$d) · %2$s</string>
     <string name="confirm_del_title">Ștergi elementele selectate (%1$d)?</string>

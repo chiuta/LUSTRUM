@@ -6,7 +6,7 @@
 
 LUSTRUM finds junk, duplicates, look-alike photos and app leftovers — and clears them only with your approval. It has no INTERNET permission, so it physically cannot send anything anywhere.
 
-**Version: 0.9.1 · Last updated: 2026-12-11**
+**Version: 0.9.1 · Last updated: 2026-12-26**
 
 [lustrum.chiuta.ro/](https://lustrum.chiuta.ro/)
 
@@ -56,6 +56,7 @@ Most cleaners earn their keep from ads and data. LUSTRUM is built the other way 
 - Every deletion is confirmed first; media deletions go through Android's own system dialog.
 - Built-in safety checks: Motion Photos and HDR photos are never recompressed, files changed in the last 24 hours are never called junk, and nothing outside shared storage can be deleted.
 - Scheduled cleaning acts only on obvious junk older than 24 hours and always moves it to the LUSTRUM trash first, never straight to deletion.
+- “Check for a new version” opens the releases page on github.com in your browser, only when you tap it: a fixed address with nothing from your phone; GitHub sees your IP address.
 
 ## How it compares
 

@@ -259,6 +259,36 @@
   "de": "Die App hat keine INTERNET-Berechtigung: Nichts verlässt Ihr Handy.",
   "hu": "Az alkalmazásnak nincs INTERNET-engedélye: semmi nem hagyja el a telefont."
  },
+ "update_btn": {
+  "en": "Check for a new version",
+  "ro": "Caută versiune nouă",
+  "fr": "Chercher une nouvelle version",
+  "it": "Cerca una nuova versione",
+  "es": "Buscar una versión nueva",
+  "pt": "Procurar nova versão",
+  "de": "Nach neuer Version suchen",
+  "hu": "Új verzió keresése"
+ },
+ "update_note": {
+  "en": "Opens the releases page on github.com in your browser; GitHub will see your IP address. LUSTRUM itself has no INTERNET permission and sends nothing.",
+  "ro": "Deschide în browser pagina de lansări de pe github.com; GitHub îți va vedea adresa IP. LUSTRUM nu are permisiunea INTERNET și nu trimite nimic.",
+  "fr": "Ouvre la page des versions sur github.com dans votre navigateur ; GitHub verra votre adresse IP. LUSTRUM n'a pas la permission INTERNET et n'envoie rien.",
+  "it": "Apre nel browser la pagina delle versioni su github.com; GitHub vedrà il tuo indirizzo IP. LUSTRUM non ha il permesso INTERNET e non invia nulla.",
+  "es": "Abre en el navegador la página de versiones en github.com; GitHub verá tu dirección IP. LUSTRUM no tiene el permiso INTERNET y no envía nada.",
+  "pt": "Abre no navegador a página de versões no github.com; o GitHub verá seu endereço IP. O LUSTRUM não tem a permissão INTERNET e não envia nada.",
+  "de": "Öffnet die Release-Seite auf github.com im Browser; GitHub sieht dabei Ihre IP-Adresse. LUSTRUM hat keine INTERNET-Berechtigung und sendet nichts.",
+  "hu": "Megnyitja a böngészőben a github.com kiadási oldalát; a GitHub látni fogja az IP-címedet. A LUSTRUMnak nincs INTERNET-engedélye, és semmit sem küld."
+ },
+ "update_fail": {
+  "en": "No browser could be opened. See github.com/chiuta/LUSTRUM/releases",
+  "ro": "Nu s-a putut deschide browserul. Vezi github.com/chiuta/LUSTRUM/releases",
+  "fr": "Impossible d'ouvrir un navigateur. Voir github.com/chiuta/LUSTRUM/releases",
+  "it": "Impossibile aprire un browser. Vedi github.com/chiuta/LUSTRUM/releases",
+  "es": "No se pudo abrir ningún navegador. Mira github.com/chiuta/LUSTRUM/releases",
+  "pt": "Não foi possível abrir um navegador. Veja github.com/chiuta/LUSTRUM/releases",
+  "de": "Kein Browser ließ sich öffnen. Siehe github.com/chiuta/LUSTRUM/releases",
+  "hu": "Nem sikerült böngészőt megnyitni. Lásd: github.com/chiuta/LUSTRUM/releases"
+ },
  "clear_own_cache": {
   "en": "Clear the app's own cache",
   "ro": "Golește cache-ul propriu",

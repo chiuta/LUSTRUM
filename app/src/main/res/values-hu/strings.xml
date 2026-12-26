@@ -26,6 +26,9 @@
     <string name="perm_grant">Megadás</string>
     <string name="perm_settings">Beállítások</string>
     <string name="no_internet">Az alkalmazásnak nincs INTERNET-engedélye: semmi nem hagyja el a telefont.</string>
+    <string name="update_btn">Új verzió keresése</string>
+    <string name="update_note">Megnyitja a böngészőben a github.com kiadási oldalát; a GitHub látni fogja az IP-címedet. A LUSTRUMnak nincs INTERNET-engedélye, és semmit sem küld.</string>
+    <string name="update_fail">Nem sikerült böngészőt megnyitni. Lásd: github.com/chiuta/LUSTRUM/releases</string>
     <string name="clear_own_cache">Az alkalmazás gyorsítótárának ürítése</string>
     <string name="del_bar">Kijelöltek törlése (%1$d) · %2$s</string>
     <string name="confirm_del_title">Törlöd a kijelölt elemeket (%1$d)?</string>

@@ -26,6 +26,9 @@
     <string name="perm_grant">Conceder</string>
     <string name="perm_settings">Ajustes</string>
     <string name="no_internet">La app no tiene el permiso INTERNET: nada sale de tu teléfono.</string>
+    <string name="update_btn">Buscar una versión nueva</string>
+    <string name="update_note">Abre en el navegador la página de versiones en github.com; GitHub verá tu dirección IP. LUSTRUM no tiene el permiso INTERNET y no envía nada.</string>
+    <string name="update_fail">No se pudo abrir ningún navegador. Mira github.com/chiuta/LUSTRUM/releases</string>
     <string name="clear_own_cache">Vaciar la caché de la app</string>
     <string name="del_bar">Eliminar seleccionados (%1$d) · %2$s</string>
     <string name="confirm_del_title">¿Eliminar los elementos seleccionados (%1$d)?</string>

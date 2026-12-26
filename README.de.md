@@ -6,7 +6,7 @@
 
 LUSTRUM findet Datenmüll, Duplikate, ähnliche Fotos und App-Reste und löscht sie nur mit Ihrer Zustimmung. Es hat keine INTERNET-Berechtigung und kann daher nichts irgendwohin senden.
 
-**Version: 0.9.1 · Zuletzt aktualisiert: 2026-12-11**
+**Version: 0.9.1 · Zuletzt aktualisiert: 2026-12-26**
 
 [lustrum.chiuta.ro/](https://lustrum.chiuta.ro/)
 
@@ -56,6 +56,7 @@ Die meisten Reiniger leben von Werbung und Daten. LUSTRUM ist umgekehrt gebaut.
 - Jedes Löschen wird bestätigt; bei Mediendateien übernimmt das den Systemdialog von Android.
 - Eingebaute Sicherheitsprüfungen: Motion Photos und HDR-Fotos werden nie neu komprimiert, in den letzten 24 Stunden geänderte Dateien gelten nie als Datenmüll, und außerhalb des gemeinsamen Speichers lässt sich nichts löschen.
 - Das geplante Aufräumen betrifft nur offensichtlichen Datenmüll älter als 24 Stunden und verschiebt ihn immer zuerst in den LUSTRUM-Papierkorb, nie direkt in die Löschung.
+- „Nach neuer Version suchen“ öffnet die Release-Seite auf github.com im Browser, nur wenn Sie darauf tippen: eine feste Adresse ohne Daten von Ihrem Handy; GitHub sieht Ihre IP-Adresse.
 
 ## Der Vergleich
 

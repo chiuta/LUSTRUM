@@ -6,7 +6,7 @@
 
 A LUSTRUM megtalálja a felesleges fájlokat, duplikátumokat, hasonló fotókat és az alkalmazások maradványait, és csak a jóváhagyásoddal törli őket. Nincs INTERNET-engedélye, így fizikailag sem tud semmit sehová küldeni.
 
-**Verzió: 0.9.1 · Utolsó frissítés: 2026-12-11**
+**Verzió: 0.9.1 · Utolsó frissítés: 2026-12-26**
 
 [lustrum.chiuta.ro/](https://lustrum.chiuta.ro/)
 
@@ -56,6 +56,7 @@ A legtöbb tisztító reklámokból és adatokból él. A LUSTRUM fordítva kés
 - Minden törlést megerősítesz; a médiafájloknál az Android saját párbeszédablaka kér jóváhagyást.
 - Beépített biztonsági ellenőrzések: a mozgó fényképeket (Motion Photo) és a HDR-fotókat soha nem tömöríti újra, a 24 órán belül módosított fájlokat soha nem tekinti feleslegesnek, és a megosztott tárhelyen kívül semmi nem törölhető.
 - Az ütemezett tisztítás csak a 24 óránál régebbi, egyértelműen felesleges fájlokat érinti, és mindig előbb a LUSTRUM-kukába helyezi, soha nem közvetlenül törli.
+- Az „Új verzió keresése” a böngészőben megnyitja a github.com kiadási oldalát, csak akkor, amikor megérinted: rögzített cím, a telefonodról semmi nincs benne; a GitHub látja az IP-címedet.
 
 ## Összehasonlítás
 

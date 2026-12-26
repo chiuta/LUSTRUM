@@ -26,6 +26,9 @@
     <string name="perm_grant">Accorder</string>
     <string name="perm_settings">Réglages</string>
     <string name="no_internet">L\'application n\'a pas la permission INTERNET : rien ne quitte votre téléphone.</string>
+    <string name="update_btn">Chercher une nouvelle version</string>
+    <string name="update_note">Ouvre la page des versions sur github.com dans votre navigateur ; GitHub verra votre adresse IP. LUSTRUM n\'a pas la permission INTERNET et n\'envoie rien.</string>
+    <string name="update_fail">Impossible d\'ouvrir un navigateur. Voir github.com/chiuta/LUSTRUM/releases</string>
     <string name="clear_own_cache">Vider le cache de l\'application</string>
     <string name="del_bar">Supprimer la sélection (%1$d) · %2$s</string>
     <string name="confirm_del_title">Supprimer les éléments sélectionnés (%1$d) ?</string>
