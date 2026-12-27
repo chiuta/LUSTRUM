@@ -12,7 +12,7 @@ jobs:
     # Traduceri complete, aceleași substituții în toate limbile, versiune coerentă, fișiere generate la zi.
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
@@ -31,7 +31,7 @@ jobs:
       # Fără cheia proprie în secrete, APK-ul e semnat cu cheia PUBLICĂ din tools/: se compilează și se testează, dar nu se publică.
       HAS_SIGNING: ${{ secrets.LUSTRUM_KEYSTORE_B64 != '' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-java@v4
         with:
@@ -92,7 +92,7 @@ jobs:
     timeout-minutes: 45
     continue-on-error: true
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-java@v4
         with:
