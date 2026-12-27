@@ -6,7 +6,7 @@
 
 LUSTRUM găsește resturi, duplicate, fotografii asemănătoare și rămășițe de aplicații și le șterge doar cu acordul tău. Nu are permisiunea INTERNET, deci nu poate trimite nimic nicăieri.
 
-**Versiune: 0.9.1 · Ultima actualizare: 2026-12-11**
+**Versiune: 0.9.1 · Ultima actualizare: 2026-12-26**
 
 [lustrum.chiuta.ro/](https://lustrum.chiuta.ro/)
 
@@ -56,6 +56,7 @@ Majoritatea curățătoarelor trăiesc din reclame și date. LUSTRUM e făcut in
 - Orice ștergere e confirmată; ștergerea media trece prin dialogul propriu Android.
 - Verificări de siguranță încorporate: fotografiile cu video încorporat (Motion Photo) și cele HDR nu sunt niciodată recomprimate, fișierele modificate în ultimele 24 de ore nu sunt considerate resturi, iar în afara stocării partajate nu se poate șterge nimic.
 - Curățarea programată acționează doar asupra resturilor evidente mai vechi de 24 de ore și le mută întotdeauna întâi în coșul LUSTRUM, niciodată direct la ștergere.
+- „Caută versiune nouă” deschide în browser pagina de lansări de pe github.com, doar când atingi butonul: o adresă fixă, fără nimic de pe telefon; GitHub îți vede adresa IP.
 
 ## Cum se compară
 

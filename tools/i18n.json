@@ -112,7 +112,8 @@
    "No accounts, no analytics, no ads, no purchase prompts.",
    "Every deletion is confirmed first; media deletions go through Android's own system dialog.",
    "Built-in safety checks: Motion Photos and HDR photos are never recompressed, files changed in the last 24 hours are never called junk, and nothing outside shared storage can be deleted.",
-   "Scheduled cleaning acts only on obvious junk older than 24 hours and always moves it to the LUSTRUM trash first, never straight to deletion."
+   "Scheduled cleaning acts only on obvious junk older than 24 hours and always moves it to the LUSTRUM trash first, never straight to deletion.",
+   "“Check for a new version” opens the releases page on github.com in your browser, only when you tap it: a fixed address with nothing from your phone; GitHub sees your IP address."
   ],
   "c_title": "How it compares",
   "c_sub": "Against the best-known cleaners, based on their public descriptions (November 2026). Competitor cells come from public descriptions and were not tested by us. LUSTRUM's compression (JPEG only) and scheduling (obvious junk only) are partial; mature tools such as SD Maid SE do more.",
@@ -346,7 +347,8 @@
    "Fără conturi, analitice, reclame sau cereri de plată.",
    "Orice ștergere e confirmată; ștergerea media trece prin dialogul propriu Android.",
    "Verificări de siguranță încorporate: fotografiile cu video încorporat (Motion Photo) și cele HDR nu sunt niciodată recomprimate, fișierele modificate în ultimele 24 de ore nu sunt considerate resturi, iar în afara stocării partajate nu se poate șterge nimic.",
-   "Curățarea programată acționează doar asupra resturilor evidente mai vechi de 24 de ore și le mută întotdeauna întâi în coșul LUSTRUM, niciodată direct la ștergere."
+   "Curățarea programată acționează doar asupra resturilor evidente mai vechi de 24 de ore și le mută întotdeauna întâi în coșul LUSTRUM, niciodată direct la ștergere.",
+   "„Caută versiune nouă” deschide în browser pagina de lansări de pe github.com, doar când atingi butonul: o adresă fixă, fără nimic de pe telefon; GitHub îți vede adresa IP."
   ],
   "c_title": "Cum se compară",
   "c_sub": "Față de cele mai cunoscute curățătoare, pe baza descrierilor lor publice (noiembrie 2026). Celulele concurenților provin din descrieri publice și nu au fost testate de noi. Comprimarea LUSTRUM (doar JPEG) și programarea (doar resturi evidente) sunt parțiale; unelte mature precum SD Maid SE fac mai mult.",
@@ -580,7 +582,8 @@
    "Pas de compte, pas d'analyse, pas de pub, pas d'incitation à payer.",
    "Chaque suppression est confirmée ; pour les médias, c'est la boîte de dialogue d'Android qui s'en charge.",
    "Garde-fous intégrés : les Motion Photos et les photos HDR ne sont jamais recompressées, les fichiers modifiés depuis moins de 24 h ne sont jamais traités comme inutiles, et rien hors du stockage partagé ne peut être supprimé.",
-   "Le nettoyage programmé n'agit que sur les fichiers inutiles évidents de plus de 24 h et les déplace toujours d'abord dans la corbeille LUSTRUM, jamais directement à la suppression."
+   "Le nettoyage programmé n'agit que sur les fichiers inutiles évidents de plus de 24 h et les déplace toujours d'abord dans la corbeille LUSTRUM, jamais directement à la suppression.",
+   "« Chercher une nouvelle version » ouvre la page des versions sur github.com dans votre navigateur, seulement quand vous touchez le bouton : une adresse fixe, sans rien de votre téléphone ; GitHub voit votre adresse IP."
   ],
   "c_title": "Comparaison",
   "c_sub": "Face aux nettoyeurs les plus connus, d'après leurs descriptions publiques (novembre 2026). Les cellules des concurrents viennent de descriptions publiques et n'ont pas été testées par nous. La compression de LUSTRUM (JPEG seulement) et la planification (fichiers inutiles évidents seulement) sont partielles ; des outils matures comme SD Maid SE font plus.",
@@ -814,7 +817,8 @@
    "Niente account, analisi, pubblicità o richieste di pagamento.",
    "Ogni eliminazione è confermata; per i contenuti multimediali interviene la finestra di dialogo di Android.",
    "Controlli di sicurezza integrati: le Motion Photo e le foto HDR non vengono mai ricompresse, i file modificati nelle ultime 24 ore non sono mai considerati inutili e nulla fuori dall'archiviazione condivisa può essere eliminato.",
-   "La pulizia programmata agisce solo sui file inutili evidenti più vecchi di 24 ore e li sposta sempre prima nel cestino LUSTRUM, mai direttamente all'eliminazione."
+   "La pulizia programmata agisce solo sui file inutili evidenti più vecchi di 24 ore e li sposta sempre prima nel cestino LUSTRUM, mai direttamente all'eliminazione.",
+   "«Cerca una nuova versione» apre nel browser la pagina delle versioni su github.com, solo quando tocchi il pulsante: un indirizzo fisso, senza nulla del tuo telefono; GitHub vede il tuo indirizzo IP."
   ],
   "c_title": "Il confronto",
   "c_sub": "Con i pulitori più noti, in base alle loro descrizioni pubbliche (novembre 2026). Le celle dei concorrenti provengono da descrizioni pubbliche e non sono state testate da noi. La compressione di LUSTRUM (solo JPEG) e la pianificazione (solo file inutili evidenti) sono parziali; strumenti maturi come SD Maid SE fanno di più.",
@@ -1048,7 +1052,8 @@
    "Sin cuentas, analíticas, anuncios ni avisos de pago.",
    "Cada borrado se confirma; en los archivos multimedia lo hace el cuadro de diálogo del propio Android.",
    "Comprobaciones de seguridad integradas: las Motion Photos y las fotos HDR nunca se recomprimen, los archivos modificados en las últimas 24 horas nunca se consideran basura y no se puede borrar nada fuera del almacenamiento compartido.",
-   "La limpieza programada actúa solo sobre basura evidente de más de 24 horas y la mueve siempre primero a la papelera LUSTRUM, nunca directa a la eliminación."
+   "La limpieza programada actúa solo sobre basura evidente de más de 24 horas y la mueve siempre primero a la papelera LUSTRUM, nunca directa a la eliminación.",
+   "«Buscar una versión nueva» abre en el navegador la página de versiones en github.com, solo cuando tocas el botón: una dirección fija, sin nada de tu teléfono; GitHub ve tu dirección IP."
   ],
   "c_title": "Cómo se compara",
   "c_sub": "Frente a los limpiadores más conocidos, según sus descripciones públicas (noviembre de 2026). Las celdas de la competencia proceden de descripciones públicas y no las hemos probado. La compresión de LUSTRUM (solo JPEG) y la programación (solo basura evidente) son parciales; herramientas maduras como SD Maid SE hacen más.",
@@ -1282,7 +1287,8 @@
    "Sem contas, análises, anúncios ou pedidos de pagamento.",
    "Toda exclusão é confirmada; nas mídias, quem confirma é a caixa de diálogo do próprio Android.",
    "Verificações de segurança integradas: Motion Photos e fotos HDR nunca são recomprimidas, arquivos alterados nas últimas 24 horas nunca são tratados como lixo e nada fora do armazenamento compartilhado pode ser excluído.",
-   "A limpeza agendada atua só sobre lixo óbvio com mais de 24 horas e o move sempre primeiro para a lixeira LUSTRUM, nunca direto para a exclusão."
+   "A limpeza agendada atua só sobre lixo óbvio com mais de 24 horas e o move sempre primeiro para a lixeira LUSTRUM, nunca direto para a exclusão.",
+   "“Procurar nova versão” abre no navegador a página de versões no github.com, só quando você toca no botão: um endereço fixo, sem nada do seu celular; o GitHub vê seu endereço IP."
   ],
   "c_title": "Como se compara",
   "c_sub": "Com os limpadores mais conhecidos, com base nas descrições públicas deles (novembro de 2026). As células dos concorrentes vêm de descrições públicas e não foram testadas por nós. A compressão do LUSTRUM (só JPEG) e o agendamento (só lixo óbvio) são parciais; ferramentas maduras como o SD Maid SE fazem mais.",
@@ -1516,7 +1522,8 @@
    "Keine Konten, keine Analyse, keine Werbung, keine Kaufaufforderungen.",
    "Jedes Löschen wird bestätigt; bei Mediendateien übernimmt das den Systemdialog von Android.",
    "Eingebaute Sicherheitsprüfungen: Motion Photos und HDR-Fotos werden nie neu komprimiert, in den letzten 24 Stunden geänderte Dateien gelten nie als Datenmüll, und außerhalb des gemeinsamen Speichers lässt sich nichts löschen.",
-   "Das geplante Aufräumen betrifft nur offensichtlichen Datenmüll älter als 24 Stunden und verschiebt ihn immer zuerst in den LUSTRUM-Papierkorb, nie direkt in die Löschung."
+   "Das geplante Aufräumen betrifft nur offensichtlichen Datenmüll älter als 24 Stunden und verschiebt ihn immer zuerst in den LUSTRUM-Papierkorb, nie direkt in die Löschung.",
+   "„Nach neuer Version suchen“ öffnet die Release-Seite auf github.com im Browser, nur wenn Sie darauf tippen: eine feste Adresse ohne Daten von Ihrem Handy; GitHub sieht Ihre IP-Adresse."
   ],
   "c_title": "Der Vergleich",
   "c_sub": "Mit den bekanntesten Reinigern, nach deren öffentlichen Beschreibungen (November 2026). Die Felder der Mitbewerber stammen aus öffentlichen Beschreibungen und wurden von uns nicht getestet. Komprimierung (nur JPEG) und Zeitplan (nur offensichtlicher Datenmüll) sind bei LUSTRUM teilweise umgesetzt; ausgereifte Tools wie SD Maid SE leisten mehr.",
@@ -1750,7 +1757,8 @@
    "Nincs fiók, analitika, reklám vagy fizetési felszólítás.",
    "Minden törlést megerősítesz; a médiafájloknál az Android saját párbeszédablaka kér jóváhagyást.",
    "Beépített biztonsági ellenőrzések: a mozgó fényképeket (Motion Photo) és a HDR-fotókat soha nem tömöríti újra, a 24 órán belül módosított fájlokat soha nem tekinti feleslegesnek, és a megosztott tárhelyen kívül semmi nem törölhető.",
-   "Az ütemezett tisztítás csak a 24 óránál régebbi, egyértelműen felesleges fájlokat érinti, és mindig előbb a LUSTRUM-kukába helyezi, soha nem közvetlenül törli."
+   "Az ütemezett tisztítás csak a 24 óránál régebbi, egyértelműen felesleges fájlokat érinti, és mindig előbb a LUSTRUM-kukába helyezi, soha nem közvetlenül törli.",
+   "Az „Új verzió keresése” a böngészőben megnyitja a github.com kiadási oldalát, csak akkor, amikor megérinted: rögzített cím, a telefonodról semmi nincs benne; a GitHub látja az IP-címedet."
   ],
   "c_title": "Összehasonlítás",
   "c_sub": "A legismertebb tisztítókkal szemben, nyilvános leírásaik alapján (2026. november). A versenytársak adatai nyilvános leírásokból származnak, nem teszteltük őket. A LUSTRUM tömörítése (csak JPEG) és ütemezése (csak egyértelmű felesleges fájlok) részleges; az érett eszközök, például az SD Maid SE, többet tudnak.",

@@ -1,6 +1,7 @@
 package tf.trom.lustrum
 
 import android.Manifest
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -66,6 +67,14 @@ class MainActivity : ComponentActivity() {
             requestNotif = {
                 if (Build.VERSION.SDK_INT >= 33 && !granted(Manifest.permission.POST_NOTIFICATIONS)) {
                     permLauncher.launch(arrayOf(Manifest.permission.POST_NOTIFICATIONS))
+                }
+            },
+            // Doar la apăsare: browserul deschide o adresă fixă; aplicația nu are INTERNET.
+            openReleases = {
+                try {
+                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/chiuta/LUSTRUM/releases")))
+                } catch (e: ActivityNotFoundException) {
+                    vm.message = getString(R.string.update_fail)
                 }
             },
         )

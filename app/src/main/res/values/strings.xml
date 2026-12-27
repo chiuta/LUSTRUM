@@ -27,6 +27,9 @@
     <string name="perm_grant">Grant</string>
     <string name="perm_settings">Settings</string>
     <string name="no_internet">The app has no INTERNET permission: nothing leaves your phone.</string>
+    <string name="update_btn">Check for a new version</string>
+    <string name="update_note">Opens the releases page on github.com in your browser; GitHub will see your IP address. LUSTRUM itself has no INTERNET permission and sends nothing.</string>
+    <string name="update_fail">No browser could be opened. See github.com/chiuta/LUSTRUM/releases</string>
     <string name="clear_own_cache">Clear the app\'s own cache</string>
     <string name="del_bar">Delete selected (%1$d) · %2$s</string>
     <string name="confirm_del_title">Delete the selected items (%1$d)?</string>

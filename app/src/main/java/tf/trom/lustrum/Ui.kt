@@ -72,6 +72,7 @@ class Actions(
     val appSettings: (String) -> Unit,
     val uninstall: (String) -> Unit,
     val requestNotif: () -> Unit,
+    val openReleases: () -> Unit,
 )
 
 @Composable
@@ -328,11 +329,26 @@ fun HomeScreen(vm: LustrumVm, a: Actions, openLab: () -> Unit, openJunk: () -> U
                 }
             }
         }
+        item { UpdateCard(a.openReleases) }
         item {
             OutlinedButton(onClick = vm::clearOwnCache, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.clear_own_cache))
             }
             Box(Modifier.padding(bottom = 16.dp))
+        }
+    }
+}
+
+/** Versiunea instalată și butonul care deschide pagina de lansări în browser. */
+@Composable
+private fun UpdateCard(onCheck: () -> Unit) {
+    val ctx = LocalContext.current
+    val version = remember { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName.orEmpty() }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("LUSTRUM $version", style = MaterialTheme.typography.titleMedium)
+            OutlinedButton(onClick = onCheck, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.update_btn)) }
+            Text(stringResource(R.string.update_note), style = MaterialTheme.typography.bodySmall)
         }
     }
 }
