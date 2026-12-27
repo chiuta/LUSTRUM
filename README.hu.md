@@ -102,7 +102,7 @@ Béta — 0.9.1 verzió. Közvetlenül telepíthető, áruházi fiók nélkül.
 
 ## Fordítás
 
-JDK 21, Android SDK, Gradle 8.14+: futtasd a `gradle assembleRelease` parancsot (a `gradle testDebugUnitTest` az egységteszteket futtatja). Az APK az `app/build/outputs/apk/release/` mappában jelenik meg. A Build APK munkafolyamat teszteli, lefordítja és kiadásként közzéteszi a main ágra érkező minden új verziót. Az APK-kat a tárolóban lévő stabil, nyilvános kulccsal írjuk alá (`tools/lustrum-public.jks`), így a frissítések a régi verzió fölé települnek; saját terjesztéshez add meg a saját kulcsodat tárolótitokként (`LUSTRUM_KEYSTORE_B64`, `LUSTRUM_STORE_PASS`, `LUSTRUM_KEY_PASS`, `LUSTRUM_KEY_ALIAS`).
+JDK 21, Android SDK, Gradle 8.14+: futtasd a `gradle assembleRelease` parancsot (a `gradle testDebugUnitTest` az egységteszteket futtatja). Az APK az `app/build/outputs/apk/release/` mappában jelenik meg. A Build APK munkafolyamat minden pushnál tesztel és fordít; a main ágról csak akkor ad ki új verziót, ha az aláíró titkok be vannak állítva, és meglévő kiadást soha nem ír felül. Titkok nélkül az APK-t a tárolóban lévő nyilvános kulcs (`tools/lustrum-public.jks`) írja alá, csak tesztelésre, és semmi sem jelenik meg. Add meg a saját kulcsodat tárolótitokként (`LUSTRUM_KEYSTORE_B64`, `LUSTRUM_STORE_PASS`, `LUSTRUM_KEY_PASS`, `LUSTRUM_KEY_ALIAS`); az új kulccsal aláírt APK nem települ a nyilvános kulccsal aláírt fölé (előbb távolítsd el).
 
 ## Állapot
 

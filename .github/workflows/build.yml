@@ -27,6 +27,9 @@ jobs:
     runs-on: ubuntu-26.04
     permissions:
       contents: write
+    env:
+      # Fără cheia proprie în secrete, APK-ul e semnat cu cheia PUBLICĂ din tools/: se compilează și se testează, dar nu se publică.
+      HAS_SIGNING: ${{ secrets.LUSTRUM_KEYSTORE_B64 != '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -65,15 +68,20 @@ jobs:
           name: lustrum-apk
           path: app/build/outputs/apk/release/*.apk
 
+      - name: No release without signing secrets
+        if: env.HAS_SIGNING != 'true'
+        run: echo "::notice::Fără secretele de semnare nu se publică și nu se suprascrie nicio lansare."
+
       - name: Publish release (version from build.gradle.kts)
-        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push' && env.HAS_SIGNING == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           VER=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
           cp app/build/outputs/apk/release/*.apk "lustrum-$VER.apk"
+          # O lansare existentă nu se atinge: un APK publicat nu se schimbă sub aceeași versiune.
           if gh release view "v$VER" >/dev/null 2>&1; then
-            gh release upload "v$VER" "lustrum-$VER.apk" --clobber
+            echo "::notice::v$VER există deja."
           else
             gh release create "v$VER" "lustrum-$VER.apk" --target "${{ github.sha }}" --title "LUSTRUM $VER (beta)" --generate-notes
           fi

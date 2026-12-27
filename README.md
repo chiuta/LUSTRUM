@@ -102,7 +102,7 @@ Beta — version 0.9.1. Installs directly; no store account needed.
 
 ## Building
 
-JDK 21, Android SDK, Gradle 8.14+: run `gradle assembleRelease` (`gradle testDebugUnitTest` runs the unit tests). The APK appears in `app/build/outputs/apk/release/`. The Build APK workflow tests, builds and publishes a release for every new version pushed to main. APKs are signed with a stable public key kept in the repository (`tools/lustrum-public.jks`), so updates install over each other; for your own distribution add your key as repository secrets (`LUSTRUM_KEYSTORE_B64`, `LUSTRUM_STORE_PASS`, `LUSTRUM_KEY_PASS`, `LUSTRUM_KEY_ALIAS`).
+JDK 21, Android SDK, Gradle 8.14+: run `gradle assembleRelease` (`gradle testDebugUnitTest` runs the unit tests). The APK appears in `app/build/outputs/apk/release/`. The Build APK workflow tests and builds on every push; it publishes a release for a new version on main only when the signing secrets are set, and never overwrites an existing one. Without the secrets the APK is signed with the public key kept in the repository (`tools/lustrum-public.jks`), for testing only, and nothing is published. Add your own key as repository secrets (`LUSTRUM_KEYSTORE_B64`, `LUSTRUM_STORE_PASS`, `LUSTRUM_KEY_PASS`, `LUSTRUM_KEY_ALIAS`); an APK signed with a new key does not install over one signed with the public key (uninstall first).
 
 ## Status
 

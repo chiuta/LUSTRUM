@@ -102,7 +102,7 @@ Beta — versiunea 0.9.1. Se instalează direct; nu ai nevoie de cont de magazin
 
 ## Construire
 
-JDK 21, Android SDK, Gradle 8.14+: rulează `gradle assembleRelease` (`gradle testDebugUnitTest` rulează testele unitare). APK-ul apare în `app/build/outputs/apk/release/`. Fluxul Build APK testează, compilează și publică o versiune pentru fiecare versiune nouă ajunsă pe main. APK-urile sunt semnate cu o cheie publică stabilă din repo (`tools/lustrum-public.jks`), deci actualizările se instalează peste versiunea veche; pentru distribuția ta adaugă propria cheie ca secrete de repo (`LUSTRUM_KEYSTORE_B64`, `LUSTRUM_STORE_PASS`, `LUSTRUM_KEY_PASS`, `LUSTRUM_KEY_ALIAS`).
+JDK 21, Android SDK, Gradle 8.14+: rulează `gradle assembleRelease` (`gradle testDebugUnitTest` rulează testele unitare). APK-ul apare în `app/build/outputs/apk/release/`. Fluxul Build APK testează și compilează la fiecare push; publică o versiune nouă de pe main doar când secretele de semnare sunt setate și nu suprascrie niciodată una existentă. Fără secrete, APK-ul e semnat cu cheia publică din repo (`tools/lustrum-public.jks`), doar pentru testare, și nu se publică nimic. Adaugă propria cheie ca secrete de repo (`LUSTRUM_KEYSTORE_B64`, `LUSTRUM_STORE_PASS`, `LUSTRUM_KEY_PASS`, `LUSTRUM_KEY_ALIAS`); un APK semnat cu o cheie nouă nu se instalează peste unul semnat cu cheia publică (dezinstalează-l întâi).
 
 ## Stare
 

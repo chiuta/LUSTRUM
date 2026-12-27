@@ -102,7 +102,7 @@ Beta — versione 0.9.1. Si installa direttamente, senza account di uno store.
 
 ## Compilazione
 
-JDK 21, Android SDK, Gradle 8.14+: esegui `gradle assembleRelease` (`gradle testDebugUnitTest` esegue i test unitari). L'APK compare in `app/build/outputs/apk/release/`. Il workflow Build APK testa, compila e pubblica una release per ogni nuova versione su main. Gli APK sono firmati con una chiave pubblica stabile nel repository (`tools/lustrum-public.jks`), quindi gli aggiornamenti si installano sopra; per una tua distribuzione aggiungi la tua chiave come secret del repository (`LUSTRUM_KEYSTORE_B64`, `LUSTRUM_STORE_PASS`, `LUSTRUM_KEY_PASS`, `LUSTRUM_KEY_ALIAS`).
+JDK 21, Android SDK, Gradle 8.14+: esegui `gradle assembleRelease` (`gradle testDebugUnitTest` esegue i test unitari). L'APK compare in `app/build/outputs/apk/release/`. Il workflow Build APK testa e compila a ogni push; pubblica una nuova versione da main solo se i secret di firma sono impostati e non sovrascrive mai una release esistente. Senza secret l'APK è firmato con la chiave pubblica nel repository (`tools/lustrum-public.jks`), solo per prova, e non viene pubblicato nulla. Aggiungi la tua chiave come secret del repository (`LUSTRUM_KEYSTORE_B64`, `LUSTRUM_STORE_PASS`, `LUSTRUM_KEY_PASS`, `LUSTRUM_KEY_ALIAS`); un APK firmato con una chiave nuova non si installa sopra uno firmato con la chiave pubblica (disinstallalo prima).
 
 ## Stato
 
